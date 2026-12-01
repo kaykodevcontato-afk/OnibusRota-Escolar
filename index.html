@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b52">
+  <meta name="description" content="Acompanhe ônibus escolares, rotas e horários de passagem.">
+  <title>OnibusRota Escolar | Transporte acompanhado</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="OnibusRota Escolar - início">
+    <span class="brand-icon">🚌</span><span><b>OnibusRota</b><small>ESCOLAR</small></span>
+  </a>
+  <nav class="main-nav">
+    <button class="nav-link active" data-page="acompanhar">Acompanhar</button>
+    <button class="nav-link" data-page="linhas">Linhas e horários</button>
+    <button class="nav-link" data-page="motorista">Área do motorista</button>
+    <button class="nav-link" data-page="gestao">Gestão</button>
+  </nav>
+  <button class="btn btn-outline top-action" id="helpBtn">Ajuda</button>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><i></i> MOBILIDADE ESCOLAR INTELIGENTE</span>
+      <h1>Seu ônibus escolar.<br><em>Na rota, no horário.</em></h1>
+      <p>Acompanhe o trajeto, consulte os pontos de parada e veja a previsão de chegada do transporte escolar.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-goto="acompanhar">Acompanhar meu ônibus <span>→</span></button>
+        <button class="btn btn-glass" data-goto="linhas">Consultar horários</button>
+      </div>
+      <div class="hero-note"><span class="pulse"></span> Informação de transporte em um só lugar</div>
+    </div>
+    <div class="hero-art">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="floating-card card-live"><span class="live-dot"></span><div><b>Monitoramento de rota</b><small>Visualização demonstrativa</small></div></div>
+      <div class="bus-illustration">🚌</div>
+      <div class="floating-card card-time"><span class="time-icon">◷</span><div><b>Horários organizados</b><small>Consulte sua parada</small></div></div>
+      <div class="art-pin pin-a">●</div><div class="art-pin pin-b">●</div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div><strong>03</strong><span>Linhas demonstrativas</span></div>
+    <div><strong>12</strong><span>Pontos cadastrados</span></div>
+    <div><strong>10</strong><span>Escolas de referência</span></div>
+    <div><strong>24h</strong><span>Consulta de informações</span></div>
+  </section>
+
+  <section class="page-section active" id="page-acompanhar">
+    <div class="section-heading">
+      <div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Encontre seu ônibus</h2><p>Selecione uma linha para consultar o trajeto e os próximos pontos.</p></div>
+      <span class="demo-tag">● AMBIENTE DE DEMONSTRAÇÃO</span>
+    </div>
+    <div class="tracking-layout">
+      <aside class="panel route-panel">
+        <label for="routeSelect">Linha escolar</label>
+        <select id="routeSelect">
+          <option value="ST-01">ST-01 · Centro / São Cristóvão / ETE</option>
+          <option value="ST-02">ST-02 · Boa Esperança / Centro / ETE</option>
+          <option value="ST-03">ST-03 · Santa Luzia / São Miguel / Centro</option>
+        </select>
+        <div class="bus-status">
+          <div class="bus-avatar">🚌</div><div><b id="busCode">BUS-01</b><small id="busStatus">Viagem em andamento · simulação</small></div><span class="status-pill">DEMO</span>
+        </div>
+        <div class="eta-card"><small>PRÓXIMA PARADA</small><h3 id="nextStop">Corredor São Cristóvão</h3><div class="eta-line"><strong id="eta">4 min</strong><span>previsão demonstrativa</span></div></div>
+        <h3 class="subheading">Pontos da rota</h3>
+        <ol class="stop-list" id="stopList"></ol>
+        <div class="panel-foot">Os horários e posições exibidos são dados de demonstração e precisam ser validados pela operação responsável.</div>
+      </aside>
+      <div class="map-panel">
+        <div class="map-toolbar"><div><b>Mapa da rota</b><small>Arcoverde · Pernambuco</small></div><button class="btn btn-small btn-outline" id="fitMap">Ver rota completa</button></div>
+        <div id="map" role="application" aria-label="Mapa demonstrativo das rotas escolares"></div>
+        <div class="map-legend"><span><i class="legend-bus">🚌</i> Ônibus (simulado)</span><span><i class="legend-stop"></i> Ponto de parada</span><span><i class="legend-school">🏫</i> Escola</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" id="page-linhas">
+    <div class="section-heading"><div><span class="eyebrow">PLANEJAMENTO</span><h2>Linhas e horários</h2><p>Consulte os pontos previstos para cada itinerário demonstrativo.</p></div></div>
+    <div class="route-cards" id="routeCards"></div>
+    <div class="notice"><b>Importante:</b> horários ilustrativos baseados no arquivo de demonstração enviado. Não representam uma tabela oficial de transporte escolar.</div>
+  </section>
+
+  <section class="page-section" id="page-motorista">
+    <div class="section-heading"><div><span class="eyebrow">ACESSO OPERACIONAL</span><h2>Painel do motorista</h2><p>Interface de demonstração para compartilhar a localização do veículo durante a viagem.</p></div><span class="demo-tag">PROTÓTIPO</span></div>
+    <div class="driver-layout">
+      <div class="panel driver-card">
+        <div class="driver-top"><span class="driver-icon">🧭</span><div><b>Compartilhamento de GPS</b><small>O navegador solicitará permissão de localização.</small></div></div>
+        <label for="driverRoute">Linha vinculada</label><select id="driverRoute"><option>ST-01</option><option>ST-02</option><option>ST-03</option></select>
+        <button class="btn btn-primary full" id="gpsStart">Iniciar compartilhamento de localização</button>
+        <button class="btn btn-outline full" id="gpsStop" disabled>Encerrar compartilhamento</button>
+        <p class="feedback" id="gpsFeedback">GPS ainda não iniciado.</p>
+      </div>
+      <div class="panel driver-info"><h3>Como funciona na versão conectada?</h3><ul><li>Motorista inicia a viagem e autoriza o GPS.</li><li>A localização é enviada ao servidor em intervalos regulares.</li><li>Alunos e responsáveis visualizam a posição e a previsão de chegada.</li><li>Gestores acompanham veículos, rotas e ocorrências.</li></ul><p>Esta versão estática não envia coordenadas para um servidor. O GPS real só aparece neste navegador.</p></div>
+    </div>
+  </section>
+
+  <section class="page-section" id="page-gestao">
+    <div class="section-heading"><div><span class="eyebrow">ADMINISTRAÇÃO</span><h2>Visão geral da operação</h2><p>Resumo ilustrativo dos cadastros e indicadores do projeto.</p></div></div>
+    <div class="admin-grid">
+      <div class="metric"><span>Linhas cadastradas</span><b>03</b><small>Dados de demonstração</small></div>
+      <div class="metric"><span>Veículos no protótipo</span><b>03</b><small>Identificadores simulados</small></div>
+      <div class="metric"><span>Escolas de referência</span><b>10</b><small>Arcoverde-PE</small></div>
+      <div class="metric"><span>Ocorrências abertas</span><b>01</b><small>Exemplo ilustrativo</small></div>
+    </div>
+    <div class="panel admin-table"><h3>Cadastro de linhas</h3><div class="table-wrap"><table><thead><tr><th>Linha</th><th>Itinerário</th><th>Veículo</th><th>Turno</th><th>Situação</th></tr></thead><tbody>
+      <tr><td>ST-01</td><td>Centro → São Cristóvão → ETE</td><td>BUS-01</td><td>Manhã</td><td><span class="table-demo">Demonstração</span></td></tr>
+      <tr><td>ST-02</td><td>Boa Esperança → Centro → ETE</td><td>BUS-02</td><td>Manhã</td><td><span class="table-demo">Demonstração</span></td></tr>
+      <tr><td>ST-03</td><td>Santa Luzia → São Miguel → Centro</td><td>BUS-03</td><td>Manhã</td><td><span class="table-demo">Demonstração</span></td></tr>
+    </tbody></table></div></div>
+  </section>
+
+  <section class="cta">
+    <div><span class="eyebrow">ONIBUSROTA ESCOLAR</span><h2>Mais informação para uma rotina mais tranquila.</h2><p>Uma plataforma para aproximar famílias, motoristas e gestão do transporte escolar.</p></div>
+    <button class="btn btn-primary" data-goto="acompanhar">Consultar uma rota →</button>
+  </section>
+</main>
+<footer><a class="brand footer-brand" href="#"><span class="brand-icon">🚌</span><span><b>OnibusRota</b><small>ESCOLAR</small></span></a><p>© 2026 OnibusRota Escolar · Protótipo demonstrativo</p><span>Arcoverde · PE</span></footer>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-backdrop" id="helpModal"><div class="modal"><button class="modal-close" id="closeHelp">×</button><span class="eyebrow">CENTRAL DE AJUDA</span><h2>Como acompanhar?</h2><p>Escolha a linha na seção “Acompanhar”. O mapa mostra os pontos cadastrados e a posição ilustrativa do ônibus.</p><p><b>Atenção:</b> para funcionamento real, o sistema precisa de servidor, banco de dados, autenticação e aplicativo ou navegador do motorista enviando GPS.</p><button class="btn btn-primary full" id="understood">Entendi</button></div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body></html>
