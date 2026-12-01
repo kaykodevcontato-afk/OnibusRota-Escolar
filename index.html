@@ -1,131 +1,1390 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b52">
-  <meta name="description" content="Acompanhe ônibus escolares, rotas e horários de passagem.">
-  <title>OnibusRota Escolar | Transporte acompanhado</title>
-  <link rel="preconnect" href="https://unpkg.com">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="topbar">
-  <a class="brand" href="#" aria-label="OnibusRota Escolar - início">
-    <span class="brand-icon">🚌</span><span><b>OnibusRota</b><small>ESCOLAR</small></span>
-  </a>
-  <nav class="main-nav">
-    <button class="nav-link active" data-page="acompanhar">Acompanhar</button>
-    <button class="nav-link" data-page="linhas">Linhas e horários</button>
-    <button class="nav-link" data-page="motorista">Área do motorista</button>
-    <button class="nav-link" data-page="gestao">Gestão</button>
-  </nav>
-  <button class="btn btn-outline top-action" id="helpBtn">Ajuda</button>
-  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
-</header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ÔnibusRota Escolar — Gestão do Transporte Escolar · Arcoverde-PE</title>
+    <meta
+      name="description"
+      content="Sistema web demonstrativo de gestão e acompanhamento do transporte escolar de Arcoverde-PE. Projeto acadêmico da ETE — Escola Técnica Estadual Arcoverde."
+    />
+    <meta name="theme-color" content="#0b2244" />
+    <meta property="og:title" content="ÔnibusRota Escolar" />
+    <meta
+      property="og:description"
+      content="Plataforma web demonstrativa para organização, gestão de cadastros e acompanhamento simulado do transporte escolar em Arcoverde-PE."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-<main>
-  <section class="hero" id="hero">
-    <div class="hero-copy">
-      <span class="eyebrow"><i></i> MOBILIDADE ESCOLAR INTELIGENTE</span>
-      <h1>Seu ônibus escolar.<br><em>Na rota, no horário.</em></h1>
-      <p>Acompanhe o trajeto, consulte os pontos de parada e veja a previsão de chegada do transporte escolar.</p>
-      <div class="hero-actions">
-        <button class="btn btn-primary" data-goto="acompanhar">Acompanhar meu ônibus <span>→</span></button>
-        <button class="btn btn-glass" data-goto="linhas">Consultar horários</button>
-      </div>
-      <div class="hero-note"><span class="pulse"></span> Informação de transporte em um só lugar</div>
-    </div>
-    <div class="hero-art">
-      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-      <div class="floating-card card-live"><span class="live-dot"></span><div><b>Monitoramento de rota</b><small>Visualização demonstrativa</small></div></div>
-      <div class="bus-illustration">🚌</div>
-      <div class="floating-card card-time"><span class="time-icon">◷</span><div><b>Horários organizados</b><small>Consulte sua parada</small></div></div>
-      <div class="art-pin pin-a">●</div><div class="art-pin pin-b">●</div>
-    </div>
-  </section>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b2244%27/%3E%3Crect x=%2714%27 y=%2716%27 width=%2736%27 height=%2726%27 rx=%277%27 fill=%27%23FFC833%27/%3E%3Crect x=%2718%27 y=%2721%27 width=%2712%27 height=%279%27 rx=%272%27 fill=%27%231E293B%27/%3E%3Crect x=%2734%27 y=%2721%27 width=%2712%27 height=%279%27 rx=%272%27 fill=%27%2360A5FA%27/%3E%3Ccircle cx=%2723%27 cy=%2745%27 r=%274%27 fill=%27%23F97316%27/%3E%3Ccircle cx=%2741%27 cy=%2745%27 r=%274%27 fill=%27%23F97316%27/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
-  <section class="stats">
-    <div><strong>03</strong><span>Linhas demonstrativas</span></div>
-    <div><strong>12</strong><span>Pontos cadastrados</span></div>
-    <div><strong>10</strong><span>Escolas de referência</span></div>
-    <div><strong>24h</strong><span>Consulta de informações</span></div>
-  </section>
+    <div class="app-layout">
+      <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
 
-  <section class="page-section active" id="page-acompanhar">
-    <div class="section-heading">
-      <div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Encontre seu ônibus</h2><p>Selecione uma linha para consultar o trajeto e os próximos pontos.</p></div>
-      <span class="demo-tag">● AMBIENTE DE DEMONSTRAÇÃO</span>
-    </div>
-    <div class="tracking-layout">
-      <aside class="panel route-panel">
-        <label for="routeSelect">Linha escolar</label>
-        <select id="routeSelect">
-          <option value="ST-01">ST-01 · Centro / São Cristóvão / ETE</option>
-          <option value="ST-02">ST-02 · Boa Esperança / Centro / ETE</option>
-          <option value="ST-03">ST-03 · Santa Luzia / São Miguel / Centro</option>
-        </select>
-        <div class="bus-status">
-          <div class="bus-avatar">🚌</div><div><b id="busCode">BUS-01</b><small id="busStatus">Viagem em andamento · simulação</small></div><span class="status-pill">DEMO</span>
+      <!-- ==================== CABEÇALHO ==================== -->
+      <header class="site-header">
+        <div class="site-header-inner">
+          <a href="#" class="brand-lockup" data-nav="area-aluno" aria-label="ÔnibusRota Escolar — página inicial">
+            <span class="brand-badge" aria-hidden="true">
+              <svg width="28" height="24" viewBox="0 0 64 52" fill="none">
+                <rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833" />
+                <path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316" />
+                <rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B" />
+                <rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA" />
+                <rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA" />
+                <rect x="47" y="13" width="7" height="12" rx="2" fill="#93C5FD" />
+                <circle cx="18" cy="42" r="5" fill="#1E293B" />
+                <circle cx="18" cy="42" r="2" fill="#CBD5E1" />
+                <circle cx="46" cy="42" r="5" fill="#1E293B" />
+                <circle cx="46" cy="42" r="2" fill="#CBD5E1" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">ÔnibusRota</span>
+              <span class="brand-sub">ESCOLAR</span>
+            </span>
+          </a>
+
+          <nav class="top-nav" aria-label="Navegação principal">
+            <button type="button" class="nav-item is-active" data-view="area-aluno">Acompanhar</button>
+            <button type="button" class="nav-item" data-view="mapa">Linhas e horários</button>
+            <button type="button" class="nav-item" data-view="area-motorista">Área do motorista</button>
+            <span class="nav-sep" aria-hidden="true"></span>
+            <button type="button" class="nav-item nav-item-adm" data-admin-entry="true" data-view="admin-login">
+              Gestão
+            </button>
+          </nav>
+
+          <div class="header-actions">
+            <button type="button" class="search-trigger" id="search-open-btn" aria-label="Buscar cadastros (Ctrl + K)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.2-3.2" />
+              </svg>
+              <span class="search-trigger-label">Buscar</span>
+              <kbd>Ctrl K</kbd>
+            </button>
+
+            <a
+              class="btn-presentation"
+              href="./apresentacao.html"
+              target="_blank"
+              rel="noopener"
+              id="presentation-link"
+              title="Abrir a apresentação do projeto em uma nova aba"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="13" rx="2" />
+                <path d="M8 21h8M12 17v4M7 9h6M7 12h4" />
+              </svg>
+              <span>Apresentação</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+              </svg>
+            </a>
+
+            <button type="button" id="topbar-help-btn" class="btn btn-secondary btn-sm" aria-label="Abrir ajuda do sistema">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.4" />
+                <path d="M12 17h.01" />
+              </svg>
+              <span class="btn-help-label">Ajuda</span>
+            </button>
+
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="icon-btn mobile-menu-btn"
+              aria-label="Abrir menu de navegação"
+              aria-expanded="false"
+              aria-controls="mobile-nav-drawer"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              </svg>
+            </button>
+          </div>
         </div>
-        <div class="eta-card"><small>PRÓXIMA PARADA</small><h3 id="nextStop">Corredor São Cristóvão</h3><div class="eta-line"><strong id="eta">4 min</strong><span>previsão demonstrativa</span></div></div>
-        <h3 class="subheading">Pontos da rota</h3>
-        <ol class="stop-list" id="stopList"></ol>
-        <div class="panel-foot">Os horários e posições exibidos são dados de demonstração e precisam ser validados pela operação responsável.</div>
-      </aside>
-      <div class="map-panel">
-        <div class="map-toolbar"><div><b>Mapa da rota</b><small>Arcoverde · Pernambuco</small></div><button class="btn btn-small btn-outline" id="fitMap">Ver rota completa</button></div>
-        <div id="map" role="application" aria-label="Mapa demonstrativo das rotas escolares"></div>
-        <div class="map-legend"><span><i class="legend-bus">🚌</i> Ônibus (simulado)</span><span><i class="legend-stop"></i> Ponto de parada</span><span><i class="legend-school">🏫</i> Escola</span></div>
+
+        <!-- Gaveta mobile -->
+        <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Menu mobile" hidden>
+          <div class="mobile-nav-label">Acesso público</div>
+          <button type="button" class="nav-item is-active" data-view="area-aluno">Acompanhar meu ônibus</button>
+          <button type="button" class="nav-item" data-view="mapa">Linhas, horários e mapa</button>
+          <button type="button" class="nav-item" data-view="area-motorista">Área do motorista</button>
+
+          <div class="mobile-nav-divider" aria-hidden="true"></div>
+          <div class="mobile-nav-label">Projeto</div>
+          <a class="nav-item" href="./apresentacao.html" target="_blank" rel="noopener">Apresentação do projeto ↗</a>
+
+          <div class="mobile-nav-divider" aria-hidden="true"></div>
+          <div class="mobile-nav-label">Administração</div>
+          <div id="mobile-admin-locked">
+            <button type="button" class="nav-item" data-admin-entry="true" data-view="admin-login">
+              Acesso ADM (exemplo)
+            </button>
+          </div>
+          <div id="mobile-admin-unlocked" hidden style="display: flex; flex-direction: column; gap: 4px">
+            <button type="button" class="nav-item" data-view="dashboard">Painel geral</button>
+            <button type="button" class="nav-item" data-view="rotas">Rotas</button>
+            <button type="button" class="nav-item" data-view="veiculos">Veículos</button>
+            <button type="button" class="nav-item" data-view="motoristas">Motoristas</button>
+            <button type="button" class="nav-item" data-view="alunos">Alunos</button>
+            <button type="button" class="nav-item" data-view="escolas">Escolas</button>
+            <button type="button" class="nav-item" data-view="relatorios">Relatórios</button>
+            <button type="button" class="nav-item" data-view="configuracoes">Configurações</button>
+            <button type="button" class="nav-item nav-item-logout" id="mobile-admin-logout-btn">Sair do ADM</button>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Submenu administrativo -->
+      <div id="admin-subnav" class="admin-subnav" hidden>
+        <div class="admin-subnav-inner">
+          <div class="admin-subnav-links" role="navigation" aria-label="Menu administrativo">
+            <button type="button" class="nav-item" data-view="dashboard">Painel geral</button>
+            <button type="button" class="nav-item" data-view="rotas">Rotas</button>
+            <button type="button" class="nav-item" data-view="veiculos">Veículos</button>
+            <button type="button" class="nav-item" data-view="motoristas">Motoristas</button>
+            <button type="button" class="nav-item" data-view="alunos">Alunos</button>
+            <button type="button" class="nav-item" data-view="escolas">Escolas</button>
+            <button type="button" class="nav-item" data-view="relatorios">Relatórios</button>
+            <button type="button" class="nav-item" data-view="configuracoes">Configurações</button>
+          </div>
+          <div class="admin-subnav-right">
+            <span id="admin-mode-label" class="admin-mode-label">Modo administrativo (exemplo)</span>
+            <button type="button" id="admin-logout-btn" class="btn btn-sm btn-danger-outline">Sair do ADM</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-shell">
+        <main id="main-content" class="main-content" tabindex="-1">
+
+          <!-- ==================== ÁREA DO ALUNO ==================== -->
+          <section id="view-area-aluno" class="view-section" aria-labelledby="heading-student-area">
+            <div class="hero-banner">
+              <div class="hero-inner">
+                <div class="hero-copy">
+                  <p class="hero-kicker">Mobilidade escolar · Arcoverde-PE</p>
+                  <h1 id="heading-student-area" class="hero-title">
+                    <span class="hero-title-light">Seu ônibus escolar.</span>
+                    <span class="hero-title-accent">Na rota, no horário.</span>
+                  </h1>
+                  <p class="hero-subtitle">
+                    Acompanhe o trajeto, escolha o ônibus que passa no seu bairro, consulte os pontos de parada e encontre o embarque mais próximo da sua escola.
+                  </p>
+                  <div class="hero-actions">
+                    <button type="button" id="hero-track-bus-btn" class="btn btn-hero-primary">
+                      Acompanhar meu ônibus
+                      <span aria-hidden="true">→</span>
+                    </button>
+                    <button type="button" id="hero-schedules-btn" class="btn btn-hero-secondary">
+                      Consultar horários e linhas
+                    </button>
+                  </div>
+                  <p class="hero-footnote">
+                    Informação de transporte reunida em um só lugar · Ambiente demonstrativo da ETE Arcoverde
+                  </p>
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                  <div class="hero-orbit hero-orbit-outer"></div>
+                  <div class="hero-orbit hero-orbit-inner"></div>
+                  <span class="hero-orbit-dot" style="top: 28%; right: 6%"></span>
+                  <span class="hero-orbit-dot" style="bottom: 22%; left: 4%"></span>
+
+                  <div class="hero-float-card hero-float-top">
+                    <span class="hero-float-icon hero-float-icon-green">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="6" cy="19" r="3" />
+                        <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+                        <circle cx="18" cy="5" r="3" />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong>Monitoramento de rota</strong>
+                      <span>Visualização demonstrativa</span>
+                    </div>
+                  </div>
+
+                  <div class="hero-bus-emblem">
+                    <svg width="178" height="142" viewBox="0 0 164 132" fill="none">
+                      <ellipse cx="82" cy="116" rx="56" ry="7" fill="rgba(4, 14, 30, 0.4)" />
+                      <rect x="20" y="24" width="124" height="76" rx="18" fill="#FBBF24" />
+                      <path d="M20 72H144V86C144 93.73 137.73 100 130 100H34C26.27 100 20 93.73 20 86V72Z" fill="#F97316" />
+                      <rect x="20" y="68" width="124" height="5" fill="#EA580C" />
+                      <rect x="28" y="34" width="18" height="28" rx="4" fill="#1E293B" />
+                      <rect x="51" y="34" width="24" height="28" rx="4" fill="#60A5FA" />
+                      <rect x="79" y="34" width="24" height="28" rx="4" fill="#60A5FA" />
+                      <rect x="107" y="34" width="26" height="28" rx="5" fill="#93C5FD" />
+                      <path d="M55 38H63L56 58H51L55 38Z" fill="#BAE6FD" opacity="0.55" />
+                      <path d="M83 38H91L84 58H79L83 38Z" fill="#BAE6FD" opacity="0.55" />
+                      <rect x="139" y="79" width="7" height="10" rx="2" fill="#FEF08A" />
+                      <circle cx="48" cy="102" r="13" fill="#1E293B" />
+                      <circle cx="48" cy="102" r="5.5" fill="#CBD5E1" />
+                      <circle cx="116" cy="102" r="13" fill="#1E293B" />
+                      <circle cx="116" cy="102" r="5.5" fill="#CBD5E1" />
+                    </svg>
+                  </div>
+
+                  <div class="hero-float-card hero-float-bottom">
+                    <span class="hero-float-icon hero-float-icon-blue">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="9" />
+                        <polyline points="12 7 12 12 15 14" />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong>Horários organizados</strong>
+                      <span>Consulte sua parada</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="student-workspace-wrap" id="student-tracking-workspace">
+              <div class="demo-notice" role="note">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4M12 8h.01" />
+                </svg>
+                <p>
+                  <strong>Ambiente demonstrativo:</strong> os cadastros ficam salvos apenas neste navegador (LocalStorage) e usam dados fictícios. As posições dos ônibus, os horários e as previsões são simulados.
+                </p>
+              </div>
+
+              <div class="student-workspace-head">
+                <div>
+                  <h2 class="section-heading">Acompanhar ônibus e pontos de parada</h2>
+                  <p class="page-subtitle">
+                    Escolha seu bairro, o número do ônibus que atende a região e o ponto de embarque. Caso o ônibus já tenha passado, o sistema sugere alternativas.
+                  </p>
+                </div>
+                <button type="button" id="student-use-gps-btn" class="btn btn-secondary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                    <circle cx="12" cy="12" r="8" />
+                  </svg>
+                  Usar minha localização
+                </button>
+              </div>
+
+              <div class="panel student-toolbar">
+                <div class="student-toolbar-field">
+                  <label for="student-portal-select" class="form-label">Aluno (demonstração)</label>
+                  <select id="student-portal-select" class="form-control"></select>
+                </div>
+                <div class="student-toolbar-field">
+                  <label for="student-bairro-select" class="form-label">Seu bairro</label>
+                  <select id="student-bairro-select" class="form-control"></select>
+                </div>
+                <div class="student-toolbar-field">
+                  <label for="student-bus-select" class="form-label">Número do ônibus</label>
+                  <select id="student-bus-select" class="form-control"></select>
+                </div>
+                <div class="student-toolbar-field">
+                  <label for="student-stop-select" class="form-label">Ponto de embarque</label>
+                  <select id="student-stop-select" class="form-control"></select>
+                </div>
+              </div>
+
+              <div id="student-area-content" class="student-area-layout"></div>
+            </div>
+          </section>
+
+          <!-- ==================== MAPA AO VIVO ==================== -->
+          <section id="view-mapa" class="view-section" aria-labelledby="heading-mapa" hidden>
+            <div class="page-hero-band">
+              <div class="page-hero-inner">
+                <div class="page-hero-copy">
+                  <p class="page-hero-kicker">Mapa interativo · Arcoverde-PE</p>
+                  <h1 id="heading-mapa" class="page-hero-title">Linhas, horários e mapa ao vivo</h1>
+                  <p class="page-hero-subtitle">
+                    Visualização geográfica com Leaflet e OpenStreetMap, movimentação simulada da frota, escolas, pontos de embarque e quadro de horários por turno.
+                  </p>
+                </div>
+                <div class="page-hero-actions">
+                  <button type="button" id="map-toggle-sim-btn" class="btn btn-hero-primary">Pausar simulação</button>
+                  <button type="button" id="map-reset-sim-btn" class="btn btn-hero-secondary">Reiniciar trajetos</button>
+                  <button type="button" id="map-center-btn" class="btn btn-hero-secondary">Centralizar Arcoverde</button>
+                  <button type="button" id="map-switch-provider-btn" class="btn btn-hero-secondary">Usar Google Maps</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="view-body">
+              <div class="panel map-controls-bar">
+                <div class="map-control-group">
+                  <label for="map-route-filter" class="form-label-inline">Filtrar rota:</label>
+                  <select id="map-route-filter" class="form-control form-control-sm">
+                    <option value="all">Todas as rotas ativas</option>
+                  </select>
+                </div>
+                <div class="map-control-group">
+                  <span class="form-label-inline">Velocidade:</span>
+                  <div class="speed-control-group" role="group" aria-label="Velocidade da simulação dos ônibus">
+                    <button type="button" class="speed-btn" data-sim-speed="0.25">Bem lento</button>
+                    <button type="button" class="speed-btn" data-sim-speed="0.5">Lento</button>
+                    <button type="button" class="speed-btn is-active" data-sim-speed="1">Normal</button>
+                    <button type="button" class="speed-btn" data-sim-speed="2.5">Rápido</button>
+                  </div>
+                </div>
+                <div class="map-layer-toggles">
+                  <label class="checkbox-label"><input type="checkbox" id="layer-buses" checked /> <span>Ônibus</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="layer-schools" checked /> <span>Escolas</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="layer-stops" checked /> <span>Pontos de embarque</span></label>
+                </div>
+                <div id="map-sim-status-text" class="map-sim-indicator">Simulação em movimento</div>
+              </div>
+
+              <div id="map-error-banner" class="alert-error" role="alert" hidden>
+                <div>
+                  <strong>Não foi possível carregar o mapa OpenStreetMap/Leaflet.</strong>
+                  <span id="map-error-detail">Verifique a conexão com a internet ou utilize a alternativa pelo Google Maps.</span>
+                </div>
+                <button type="button" id="map-use-google-fallback-btn" class="btn btn-secondary">Abrir Google Maps</button>
+              </div>
+
+              <div class="map-workspace">
+                <div class="panel map-canvas-wrapper">
+                  <div id="map-loading-state" class="map-loading-overlay">
+                    <div class="spinner" aria-hidden="true"></div>
+                    <p>Carregando o mapa de Arcoverde-PE (OpenStreetMap)...</p>
+                  </div>
+                  <div id="leaflet-map" class="leaflet-map-box" aria-label="Mapa interativo de Arcoverde, Pernambuco"></div>
+
+                  <div id="google-maps-fallback" class="google-maps-fallback" hidden>
+                    <div class="gmaps-fallback-header">
+                      <div>
+                        <h2 class="panel-title">Visualização alternativa — Google Maps</h2>
+                        <p class="panel-meta">Modo utilizado caso o OpenStreetMap apresente instabilidade ou por preferência.</p>
+                      </div>
+                      <button type="button" id="gmaps-back-leaflet-btn" class="btn btn-secondary">Voltar ao Leaflet</button>
+                    </div>
+                    <iframe
+                      id="gmaps-iframe"
+                      title="Mapa de Arcoverde-PE no Google Maps"
+                      class="gmaps-iframe"
+                      loading="lazy"
+                      referrerpolicy="no-referrer-when-downgrade"
+                      src="https://maps.google.com/maps?q=Arcoverde,Pernambuco,Brasil&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    ></iframe>
+                  </div>
+                </div>
+
+                <aside class="panel map-side-panel" aria-label="Detalhes da simulação no mapa">
+                  <div>
+                    <div class="panel-header">
+                      <h2 class="panel-title">Frota simulada</h2>
+                      <span class="panel-meta">Clique para focar</span>
+                    </div>
+                    <div id="map-fleet-cards" class="map-fleet-list"></div>
+                  </div>
+                  <div class="map-legend">
+                    <h3 class="legend-title">Legenda do mapa</h3>
+                    <ul class="legend-list">
+                      <li><span class="legend-swatch swatch-bus"></span> Ônibus escolar (posição simulada)</li>
+                      <li><span class="legend-swatch swatch-school"></span> Escola cadastrada</li>
+                      <li><span class="legend-swatch swatch-stop"></span> Ponto de embarque / parada</li>
+                      <li><span class="legend-swatch swatch-line"></span> Trajeto demonstrativo da rota</li>
+                    </ul>
+                  </div>
+                </aside>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header panel-header-wrap">
+                  <div>
+                    <h2 class="panel-title">Linhas e horários escolares (demonstrativo)</h2>
+                    <span class="panel-meta">Turnos previstos, ponto inicial, número de paradas e ocupação estimada</span>
+                  </div>
+                </div>
+                <div id="map-schedules-table" class="table-responsive"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== PAINEL GERAL (ADM) ==================== -->
+          <section id="view-dashboard" class="view-section" aria-labelledby="heading-dashboard" hidden>
+            <div class="page-hero-band">
+              <div class="page-hero-inner">
+                <div class="page-hero-copy">
+                  <p class="page-hero-kicker">Gestão administrativa · Arcoverde-PE</p>
+                  <h1 id="heading-dashboard" class="page-hero-title">Painel geral do transporte escolar</h1>
+                  <p class="page-hero-subtitle">Resumo operacional da frota, das rotas e da comunidade escolar em Arcoverde-PE.</p>
+                </div>
+                <div class="page-hero-actions">
+                  <button type="button" id="dash-reset-demo-btn" class="btn btn-hero-secondary">Restaurar dados demo</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="view-body">
+              <div class="kpi-grid" id="dashboard-kpis"></div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 class="panel-title">Acesso rápido</h2>
+                  <span class="panel-meta">Atalhos operacionais do sistema</span>
+                </div>
+                <div class="quick-actions-grid">
+                  <button type="button" class="quick-action-card" data-nav="mapa">
+                    <span class="quick-action-icon">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3Z"/><path d="M9 7v13M15 4v13"/></svg>
+                    </span>
+                    <span>
+                      <span class="quick-action-title">Mapa ao vivo</span>
+                      <span class="quick-action-desc">Visualizar rotas e ônibus simulados em Arcoverde</span>
+                    </span>
+                  </button>
+                  <button type="button" class="quick-action-card" data-nav="rotas">
+                    <span class="quick-action-icon">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6a4 4 0 0 0 0-8H10a4 4 0 0 1 0-8h6"/></svg>
+                    </span>
+                    <span>
+                      <span class="quick-action-title">Gerenciar rotas</span>
+                      <span class="quick-action-desc">Criar percursos, paradas e vincular motoristas</span>
+                    </span>
+                  </button>
+                  <button type="button" class="quick-action-card" data-nav="alunos">
+                    <span class="quick-action-icon">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11h4M19 9v4"/></svg>
+                    </span>
+                    <span>
+                      <span class="quick-action-title">Cadastrar aluno</span>
+                      <span class="quick-action-desc">Registrar estudante fictício e ponto de embarque</span>
+                    </span>
+                  </button>
+                  <button type="button" class="quick-action-card" data-nav="veiculos">
+                    <span class="quick-action-icon">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="3"/><path d="M7 9h4M7 12h7"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg>
+                    </span>
+                    <span>
+                      <span class="quick-action-title">Frota de veículos</span>
+                      <span class="quick-action-desc">Placas, capacidade e vistoria dos ônibus escolares</span>
+                    </span>
+                  </button>
+                  <button type="button" class="quick-action-card" data-nav="area-motorista">
+                    <span class="quick-action-icon">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+                    </span>
+                    <span>
+                      <span class="quick-action-title">Área do motorista</span>
+                      <span class="quick-action-desc">Iniciar viagem e acompanhar embarques</span>
+                    </span>
+                  </button>
+                  <button type="button" class="quick-action-card" data-nav="relatorios">
+                    <span class="quick-action-icon">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+                    </span>
+                    <span>
+                      <span class="quick-action-title">Emitir relatórios</span>
+                      <span class="quick-action-desc">Consultar quantitativos e imprimir resumos</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="dashboard-split">
+                <div class="panel">
+                  <div class="panel-header">
+                    <h2 class="panel-title">Situação dos veículos</h2>
+                    <span id="vehicles-summary-meta" class="panel-meta">Frota demonstrativa</span>
+                  </div>
+                  <div id="dashboard-vehicles-list" class="table-responsive"></div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-header">
+                    <h2 class="panel-title">Ocupação por rota</h2>
+                    <span class="panel-meta">Alunos vinculados / capacidade</span>
+                  </div>
+                  <div id="dashboard-occupancy"></div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 class="panel-title">Resumo das atividades</h2>
+                  <span class="panel-meta">Histórico recente neste navegador</span>
+                </div>
+                <ul id="dashboard-activity-list" class="activity-list"></ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== GESTÃO DE ROTAS ==================== -->
+          <section id="view-rotas" class="view-section" aria-labelledby="heading-rotas" hidden>
+            <div class="page-hero-band">
+              <div class="page-hero-inner">
+                <div class="page-hero-copy">
+                  <p class="page-hero-kicker">Gestão de itinerários · Arcoverde-PE</p>
+                  <h1 id="heading-rotas" class="page-hero-title">Rotas escolares</h1>
+                  <p class="page-hero-subtitle">Cadastre itinerários, defina os pontos de embarque em ordem de passagem e associe motorista e veículo.</p>
+                </div>
+                <div class="page-hero-actions">
+                  <button type="button" id="route-autofill-btn" class="btn btn-hero-secondary">Preencher exemplo</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="view-body">
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 id="route-form-title" class="panel-title">Cadastrar nova rota</h2>
+                  <span class="panel-meta">Campos com * são obrigatórios</span>
+                </div>
+                <form id="route-form" class="crud-form" novalidate>
+                  <input type="hidden" id="route-id" />
+                  <div class="form-grid form-grid-3">
+                    <div class="form-field">
+                      <label for="route-code" class="form-label">Código da rota *</label>
+                      <input type="text" id="route-code" class="form-control font-mono" placeholder="Ex.: ARC-04" maxlength="10" required />
+                      <span class="field-error" id="err-route-code"></span>
+                    </div>
+                    <div class="form-field form-field-span2">
+                      <label for="route-name" class="form-label">Nome / identificação *</label>
+                      <input type="text" id="route-name" class="form-control" placeholder="Ex.: Boa Vista → Centro" required />
+                      <span class="field-error" id="err-route-name"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="route-shift" class="form-label">Turno *</label>
+                      <select id="route-shift" class="form-control" required>
+                        <option value="Manhã">Manhã (06:20 – 07:30)</option>
+                        <option value="Tarde">Tarde (12:20 – 13:30)</option>
+                        <option value="Noite">Noite (18:00 – 19:00)</option>
+                        <option value="Integral">Integral</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="route-origin" class="form-label">Ponto inicial *</label>
+                      <input type="text" id="route-origin" class="form-control" placeholder="Ex.: Praça de São Cristóvão" required />
+                      <span class="field-error" id="err-route-origin"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="route-destination" class="form-label">Ponto final *</label>
+                      <input type="text" id="route-destination" class="form-control" placeholder="Ex.: ETE Arcoverde" required />
+                      <span class="field-error" id="err-route-destination"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="route-driver-id" class="form-label">Motorista vinculado</label>
+                      <select id="route-driver-id" class="form-control">
+                        <option value="">Sem motorista definido</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="route-vehicle-id" class="form-label">Veículo associado *</label>
+                      <select id="route-vehicle-id" class="form-control" required>
+                        <option value="">Selecione um veículo</option>
+                      </select>
+                      <span class="field-error" id="err-route-vehicle"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="route-status" class="form-label">Situação da rota *</label>
+                      <select id="route-status" class="form-control" required>
+                        <option value="Ativa">Ativa</option>
+                        <option value="Planejada">Planejada</option>
+                        <option value="Suspensa">Suspensa</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="route-color" class="form-label">Cor no mapa</label>
+                      <select id="route-color" class="form-control">
+                        <option value="#1d4ed8">Azul cobalto</option>
+                        <option value="#d97706">Âmbar escolar</option>
+                        <option value="#0f766e">Verde esmeralda</option>
+                        <option value="#7c3aed">Violeta</option>
+                        <option value="#be123c">Carmesim</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="stops-builder">
+                    <div class="stops-builder-header">
+                      <div>
+                        <h3 class="stops-title">Paradas da rota (mínimo 2 pontos)</h3>
+                        <p class="panel-meta">Adicione os pontos de embarque e desembarque na ordem em que são percorridos.</p>
+                      </div>
+                      <button type="button" id="stop-suggest-coord-btn" class="btn btn-secondary btn-sm">Sugerir coordenada em Arcoverde</button>
+                    </div>
+
+                    <div class="stops-input-row">
+                      <div class="form-field">
+                        <label for="stop-name-input" class="form-label">Nome da parada</label>
+                        <input type="text" id="stop-name-input" class="form-control" placeholder="Ex.: Ponto Av. Cel. Antônio Japiassu" />
+                      </div>
+                      <div class="form-field">
+                        <label for="stop-bairro-input" class="form-label">Bairro</label>
+                        <input type="text" id="stop-bairro-input" class="form-control" placeholder="Ex.: Centro" />
+                      </div>
+                      <div class="form-field">
+                        <label for="stop-lat-input" class="form-label">Latitude</label>
+                        <input type="number" step="0.0001" id="stop-lat-input" class="form-control font-mono" placeholder="-8.4192" />
+                      </div>
+                      <div class="form-field">
+                        <label for="stop-lng-input" class="form-label">Longitude</label>
+                        <input type="number" step="0.0001" id="stop-lng-input" class="form-control font-mono" placeholder="-37.0539" />
+                      </div>
+                      <div class="form-field">
+                        <span class="form-label">&nbsp;</span>
+                        <button type="button" id="add-stop-btn" class="btn btn-secondary">Adicionar parada</button>
+                      </div>
+                    </div>
+                    <span class="field-error" id="err-route-stops"></span>
+                    <ul id="route-stops-draft-list" class="stops-draft-list"></ul>
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="submit" id="route-submit-btn" class="btn btn-primary">Salvar rota</button>
+                    <button type="button" id="route-cancel-btn" class="btn btn-secondary" hidden>Cancelar edição</button>
+                    <button type="button" id="route-clear-btn" class="btn btn-ghost">Limpar formulário</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header panel-header-wrap">
+                  <div>
+                    <h2 class="panel-title">Rotas cadastradas</h2>
+                    <span id="routes-count-meta" class="panel-meta">0 rotas registradas</span>
+                  </div>
+                  <div class="table-filters">
+                    <input type="search" id="route-search-input" class="form-control form-control-sm" placeholder="Buscar por código, nome ou bairro..." aria-label="Buscar rotas" />
+                    <select id="route-status-filter" class="form-control form-control-sm" aria-label="Filtrar por situação da rota">
+                      <option value="all">Todas as situações</option>
+                      <option value="Ativa">Ativa</option>
+                      <option value="Planejada">Planejada</option>
+                      <option value="Suspensa">Suspensa</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="routes-table-container" class="table-responsive"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== CADASTRO DE VEÍCULOS ==================== -->
+          <section id="view-veiculos" class="view-section" aria-labelledby="heading-veiculos" hidden>
+            <div class="page-hero-band">
+              <div class="page-hero-inner">
+                <div class="page-hero-copy">
+                  <p class="page-hero-kicker">Frota escolar · Arcoverde-PE</p>
+                  <h1 id="heading-veiculos" class="page-hero-title">Cadastro de veículos</h1>
+                  <p class="page-hero-subtitle">Identificação, capacidade, situação e vistoria dos ônibus que atendem a rede de ensino.</p>
+                </div>
+                <div class="page-hero-actions">
+                  <button type="button" id="vehicle-autofill-btn" class="btn btn-hero-secondary">Preencher exemplo</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="view-body">
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 id="vehicle-form-title" class="panel-title">Cadastrar veículo</h2>
+                  <span class="panel-meta">Dados fictícios para demonstração</span>
+                </div>
+                <form id="vehicle-form" class="crud-form" novalidate>
+                  <input type="hidden" id="vehicle-id" />
+                  <div class="form-grid form-grid-4">
+                    <div class="form-field">
+                      <label for="vehicle-code" class="form-label">Código do veículo *</label>
+                      <input type="text" id="vehicle-code" class="form-control font-mono" placeholder="Ex.: BUS-05" maxlength="10" required />
+                      <span class="field-error" id="err-vehicle-code"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="vehicle-plate" class="form-label">Placa *</label>
+                      <input type="text" id="vehicle-plate" class="form-control font-mono" placeholder="ABC-1D23" maxlength="8" required />
+                      <span class="field-error" id="err-vehicle-plate"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="vehicle-model" class="form-label">Modelo / carroceria *</label>
+                      <input type="text" id="vehicle-model" class="form-control" placeholder="Ex.: Marcopolo Volare" required />
+                      <span class="field-error" id="err-vehicle-model"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="vehicle-year" class="form-label">Ano de fabricação *</label>
+                      <input type="number" id="vehicle-year" class="form-control font-mono" placeholder="2021" min="1990" max="2030" required />
+                      <span class="field-error" id="err-vehicle-year"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="vehicle-capacity" class="form-label">Capacidade (lugares) *</label>
+                      <input type="number" id="vehicle-capacity" class="form-control font-mono" placeholder="28" min="1" max="90" required />
+                      <span class="field-error" id="err-vehicle-capacity"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="vehicle-inspection" class="form-label">Validade da vistoria *</label>
+                      <input type="date" id="vehicle-inspection" class="form-control font-mono" required />
+                      <span class="field-error" id="err-vehicle-inspection"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="vehicle-status" class="form-label">Situação do veículo *</label>
+                      <select id="vehicle-status" class="form-control" required>
+                        <option value="Em operação">Em operação</option>
+                        <option value="Disponível">Disponível</option>
+                        <option value="Em manutenção">Em manutenção</option>
+                        <option value="Inativo">Inativo</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="vehicle-driver-id" class="form-label">Motorista responsável</label>
+                      <select id="vehicle-driver-id" class="form-control">
+                        <option value="">Sem motorista definido</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" id="vehicle-submit-btn" class="btn btn-primary">Salvar veículo</button>
+                    <button type="button" id="vehicle-cancel-btn" class="btn btn-secondary" hidden>Cancelar edição</button>
+                    <button type="button" id="vehicle-clear-btn" class="btn btn-ghost">Limpar formulário</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header panel-header-wrap">
+                  <div>
+                    <h2 class="panel-title">Frota cadastrada</h2>
+                    <span id="vehicles-count-meta" class="panel-meta">0 veículos</span>
+                  </div>
+                  <div class="table-filters">
+                    <input type="search" id="vehicle-search-input" class="form-control form-control-sm" placeholder="Buscar por código, placa ou modelo..." aria-label="Buscar veículos" />
+                    <select id="vehicle-status-filter" class="form-control form-control-sm" aria-label="Filtrar por situação do veículo">
+                      <option value="all">Todas as situações</option>
+                      <option value="Em operação">Em operação</option>
+                      <option value="Disponível">Disponível</option>
+                      <option value="Em manutenção">Em manutenção</option>
+                      <option value="Inativo">Inativo</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="vehicles-table-container" class="table-responsive"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== CADASTRO DE MOTORISTAS ==================== -->
+          <section id="view-motoristas" class="view-section" aria-labelledby="heading-motoristas" hidden>
+            <div class="page-hero-band">
+              <div class="page-hero-inner">
+                <div class="page-hero-copy">
+                  <p class="page-hero-kicker">Gestão de condutores · Arcoverde-PE</p>
+                  <h1 id="heading-motoristas" class="page-hero-title">Cadastro de motoristas</h1>
+                  <p class="page-hero-subtitle">Gerencie condutores, documentação da CNH, veículo atribuído e vínculo com as rotas.</p>
+                </div>
+                <div class="page-hero-actions">
+                  <button type="button" id="driver-autofill-btn" class="btn btn-hero-secondary">Preencher exemplo</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="view-body">
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 id="driver-form-title" class="panel-title">Cadastrar motorista</h2>
+                  <span class="panel-meta">Dados fictícios para demonstração</span>
+                </div>
+                <form id="driver-form" class="crud-form" novalidate>
+                  <input type="hidden" id="driver-id" />
+                  <div class="form-grid form-grid-3">
+                    <div class="form-field">
+                      <label for="driver-name" class="form-label">Nome completo *</label>
+                      <input type="text" id="driver-name" class="form-control" placeholder="Ex.: José Carlos Ferreira" required />
+                      <span class="field-error" id="err-driver-name"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="driver-cpf" class="form-label">CPF *</label>
+                      <input type="text" id="driver-cpf" class="form-control font-mono" placeholder="000.000.000-00" maxlength="14" required />
+                      <span class="field-error" id="err-driver-cpf"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="driver-phone" class="form-label">Telefone *</label>
+                      <input type="text" id="driver-phone" class="form-control font-mono" placeholder="(87) 99900-0000" maxlength="15" required />
+                      <span class="field-error" id="err-driver-phone"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="driver-cnh" class="form-label">Número da CNH *</label>
+                      <input type="text" id="driver-cnh" class="form-control font-mono" placeholder="Ex.: 04589123400" maxlength="11" required />
+                      <span class="field-error" id="err-driver-cnh"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="driver-cnh-cat" class="form-label">Categoria da CNH *</label>
+                      <select id="driver-cnh-cat" class="form-control" required>
+                        <option value="D">D — transporte de passageiros</option>
+                        <option value="E">E — combinação de veículos</option>
+                        <option value="AD">AD</option>
+                        <option value="AE">AE</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="driver-cnh-valid" class="form-label">Validade da CNH *</label>
+                      <input type="date" id="driver-cnh-valid" class="form-control font-mono" required />
+                      <span class="field-error" id="err-driver-cnh-valid"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="driver-vehicle-id" class="form-label">Veículo atribuído</label>
+                      <select id="driver-vehicle-id" class="form-control">
+                        <option value="">Sem veículo definido</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="driver-route-id" class="form-label">Rota vinculada</label>
+                      <select id="driver-route-id" class="form-control">
+                        <option value="">Sem rota vinculada</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="driver-status" class="form-label">Situação do cadastro *</label>
+                      <select id="driver-status" class="form-control" required>
+                        <option value="Ativo">Ativo</option>
+                        <option value="Férias">Férias</option>
+                        <option value="Afastado">Afastado</option>
+                        <option value="Inativo">Inativo</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" id="driver-submit-btn" class="btn btn-primary">Salvar motorista</button>
+                    <button type="button" id="driver-cancel-btn" class="btn btn-secondary" hidden>Cancelar edição</button>
+                    <button type="button" id="driver-clear-btn" class="btn btn-ghost">Limpar formulário</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header panel-header-wrap">
+                  <div>
+                    <h2 class="panel-title">Motoristas cadastrados</h2>
+                    <span id="drivers-count-meta" class="panel-meta">0 motoristas</span>
+                  </div>
+                  <div class="table-filters">
+                    <input type="search" id="driver-search-input" class="form-control form-control-sm" placeholder="Pesquisar por nome, CPF ou veículo..." aria-label="Pesquisar motoristas" />
+                    <select id="driver-status-filter" class="form-control form-control-sm" aria-label="Filtrar por situação do motorista">
+                      <option value="all">Todas as situações</option>
+                      <option value="Ativo">Ativo</option>
+                      <option value="Férias">Férias</option>
+                      <option value="Afastado">Afastado</option>
+                      <option value="Inativo">Inativo</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="drivers-table-container" class="table-responsive"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== CADASTRO DE ALUNOS ==================== -->
+          <section id="view-alunos" class="view-section" aria-labelledby="heading-alunos" hidden>
+            <div class="page-hero-band">
+              <div class="page-hero-inner">
+                <div class="page-hero-copy">
+                  <p class="page-hero-kicker">Comunidade escolar · Registros fictícios</p>
+                  <h1 id="heading-alunos" class="page-hero-title">Cadastro de alunos</h1>
+                  <p class="page-hero-subtitle">Registros demonstrativos, sem dados reais de menores, vinculados às escolas e rotas escolares.</p>
+                </div>
+                <div class="page-hero-actions">
+                  <button type="button" id="student-autofill-btn" class="btn btn-hero-secondary">Preencher exemplo</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="view-body">
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 id="student-form-title" class="panel-title">Cadastrar aluno (fictício)</h2>
+                  <span class="panel-meta">Não insira dados reais de crianças nesta demonstração</span>
+                </div>
+                <form id="student-form" class="crud-form" novalidate>
+                  <input type="hidden" id="student-id" />
+                  <div class="form-grid form-grid-3">
+                    <div class="form-field">
+                      <label for="student-name" class="form-label">Nome completo (fictício) *</label>
+                      <input type="text" id="student-name" class="form-control" placeholder="Ex.: Aluno Exemplo Silva" required />
+                      <span class="field-error" id="err-student-name"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="student-registration" class="form-label">Matrícula *</label>
+                      <input type="text" id="student-registration" class="form-control font-mono" placeholder="Ex.: 2026-ARC-019" required />
+                      <span class="field-error" id="err-student-registration"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="student-school-id" class="form-label">Escola *</label>
+                      <select id="student-school-id" class="form-control" required>
+                        <option value="">Selecione a escola</option>
+                      </select>
+                      <span class="field-error" id="err-student-school"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="student-grade" class="form-label">Série ou turma *</label>
+                      <input type="text" id="student-grade" class="form-control" placeholder="Ex.: 2º ano EM — Turma B" required />
+                      <span class="field-error" id="err-student-grade"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="student-address" class="form-label">Endereço *</label>
+                      <input type="text" id="student-address" class="form-control" placeholder="Ex.: Rua Exemplo, nº 120" required />
+                      <span class="field-error" id="err-student-address"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="student-bairro" class="form-label">Bairro *</label>
+                      <input type="text" id="student-bairro" class="form-control" placeholder="Ex.: São Cristóvão" required />
+                      <span class="field-error" id="err-student-bairro"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="student-guardian" class="form-label">Responsável (fictício) *</label>
+                      <input type="text" id="student-guardian" class="form-control" placeholder="Ex.: Responsável Exemplo" required />
+                      <span class="field-error" id="err-student-guardian"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="student-guardian-phone" class="form-label">Telefone do responsável *</label>
+                      <input type="text" id="student-guardian-phone" class="form-control font-mono" placeholder="(87) 99000-0000" maxlength="15" required />
+                      <span class="field-error" id="err-student-guardian-phone"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="student-route-id" class="form-label">Rota vinculada</label>
+                      <select id="student-route-id" class="form-control">
+                        <option value="">Sem rota vinculada</option>
+                      </select>
+                    </div>
+                    <div class="form-field form-field-span2">
+                      <label for="student-stop" class="form-label">Ponto de embarque *</label>
+                      <input type="text" id="student-stop" list="student-stop-suggestions" class="form-control" placeholder="Selecione uma parada da rota ou digite o ponto" required />
+                      <datalist id="student-stop-suggestions"></datalist>
+                      <span class="field-error" id="err-student-stop"></span>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" id="student-submit-btn" class="btn btn-primary">Salvar aluno</button>
+                    <button type="button" id="student-cancel-btn" class="btn btn-secondary" hidden>Cancelar edição</button>
+                    <button type="button" id="student-clear-btn" class="btn btn-ghost">Limpar formulário</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header panel-header-wrap">
+                  <div>
+                    <h2 class="panel-title">Alunos cadastrados</h2>
+                    <span id="students-count-meta" class="panel-meta">0 alunos</span>
+                  </div>
+                  <div class="table-filters">
+                    <input type="search" id="student-search-input" class="form-control form-control-sm" placeholder="Pesquisar por nome, matrícula ou bairro..." aria-label="Pesquisar alunos" />
+                    <select id="student-school-filter" class="form-control form-control-sm" aria-label="Filtrar por escola">
+                      <option value="all">Todas as escolas</option>
+                    </select>
+                    <select id="student-route-filter" class="form-control form-control-sm" aria-label="Filtrar por rota">
+                      <option value="all">Todas as rotas</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="students-table-container" class="table-responsive"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== CADASTRO DE ESCOLAS ==================== -->
+          <section id="view-escolas" class="view-section" aria-labelledby="heading-escolas" hidden>
+            <div class="page-hero-band">
+              <div class="page-hero-inner">
+                <div class="page-hero-copy">
+                  <p class="page-hero-kicker">Rede de ensino · Arcoverde-PE</p>
+                  <h1 id="heading-escolas" class="page-hero-title">Cadastro de escolas</h1>
+                  <p class="page-hero-subtitle">Instituições atendidas pelo transporte escolar e sua localização geográfica no município.</p>
+                </div>
+                <div class="page-hero-actions">
+                  <button type="button" id="school-autofill-btn" class="btn btn-hero-secondary">Preencher exemplo</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="view-body">
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 id="school-form-title" class="panel-title">Cadastrar instituição de ensino</h2>
+                  <button type="button" id="school-suggest-coord-btn" class="btn btn-secondary btn-sm">Preencher coordenadas de Arcoverde</button>
+                </div>
+                <form id="school-form" class="crud-form" novalidate>
+                  <input type="hidden" id="school-id" />
+                  <div class="form-grid form-grid-3">
+                    <div class="form-field">
+                      <label for="school-name" class="form-label">Nome da instituição *</label>
+                      <input type="text" id="school-name" class="form-control" placeholder="Ex.: Escola Municipal Exemplo" required />
+                      <span class="field-error" id="err-school-name"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="school-address" class="form-label">Endereço *</label>
+                      <input type="text" id="school-address" class="form-control" placeholder="Ex.: Av. Osvaldo Cruz, 350" required />
+                      <span class="field-error" id="err-school-address"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="school-bairro" class="form-label">Bairro *</label>
+                      <input type="text" id="school-bairro" class="form-control" placeholder="Ex.: Centro" required />
+                      <span class="field-error" id="err-school-bairro"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="school-phone" class="form-label">Telefone *</label>
+                      <input type="text" id="school-phone" class="form-control font-mono" placeholder="(87) 3821-0000" maxlength="15" required />
+                      <span class="field-error" id="err-school-phone"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="school-manager" class="form-label">Responsável pela instituição *</label>
+                      <input type="text" id="school-manager" class="form-control" placeholder="Ex.: Prof.ª Coordenadora Exemplo" required />
+                      <span class="field-error" id="err-school-manager"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="school-status" class="form-label">Situação do cadastro *</label>
+                      <select id="school-status" class="form-control" required>
+                        <option value="Ativa">Ativa</option>
+                        <option value="Inativa">Inativa</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="school-lat" class="form-label">Latitude *</label>
+                      <input type="number" step="0.0001" id="school-lat" class="form-control font-mono" placeholder="-8.4192" required />
+                      <span class="field-error" id="err-school-lat"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="school-lng" class="form-label">Longitude *</label>
+                      <input type="number" step="0.0001" id="school-lng" class="form-control font-mono" placeholder="-37.0539" required />
+                      <span class="field-error" id="err-school-lng"></span>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" id="school-submit-btn" class="btn btn-primary">Salvar escola</button>
+                    <button type="button" id="school-cancel-btn" class="btn btn-secondary" hidden>Cancelar edição</button>
+                    <button type="button" id="school-clear-btn" class="btn btn-ghost">Limpar formulário</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header panel-header-wrap">
+                  <div>
+                    <h2 class="panel-title">Escolas cadastradas</h2>
+                    <span id="schools-count-meta" class="panel-meta">0 escolas</span>
+                  </div>
+                  <div class="table-filters">
+                    <input type="search" id="school-search-input" class="form-control form-control-sm" placeholder="Pesquisar por escola ou bairro..." aria-label="Pesquisar escolas" />
+                  </div>
+                </div>
+                <div id="schools-table-container" class="table-responsive"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== ÁREA DO MOTORISTA ==================== -->
+          <section id="view-area-motorista" class="view-section" aria-labelledby="heading-driver-area" hidden>
+            <div class="page-hero-band">
+              <div class="page-hero-inner">
+                <div class="page-hero-copy">
+                  <p class="page-hero-kicker">Operação em rota · Modo simulado</p>
+                  <h1 id="heading-driver-area" class="page-hero-title">Área do motorista</h1>
+                  <p class="page-hero-subtitle">Painel operacional para iniciar a viagem, acompanhar as paradas e registrar embarques.</p>
+                </div>
+                <div class="page-hero-actions">
+                  <label for="driver-session-select" class="form-label-inline" style="color: #e2eeff">Operando como:</label>
+                  <select id="driver-session-select" class="form-control form-control-sm" style="background-color: #fff; color: #0f1b2d"></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="view-body">
+              <div class="driver-gps-notice">
+                <strong>Simulação de localização GPS:</strong> não há integração real com satélite ou servidor nesta versão. As coordenadas exibidas são calculadas localmente ao longo das paradas da rota selecionada.
+              </div>
+              <div id="driver-area-content" class="driver-area-grid"></div>
+            </div>
+          </section>
+
+          <!-- ==================== ACESSO ADMINISTRATIVO ==================== -->
+          <section id="view-admin-login" class="view-section" aria-labelledby="heading-admin-login" hidden>
+            <div class="page-hero-band">
+              <div class="page-hero-inner">
+                <div class="page-hero-copy">
+                  <p class="page-hero-kicker">Gestão escolar · Acesso demonstrativo</p>
+                  <h1 id="heading-admin-login" class="page-hero-title">Acesso administrativo</h1>
+                  <p class="page-hero-subtitle">
+                    Entre com o acesso de exemplo para gerenciar rotas, veículos, motoristas, alunos, escolas e relatórios.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="view-body">
+              <div class="admin-login-shell">
+                <div class="panel admin-login-card">
+                  <div class="panel-header">
+                    <div>
+                      <h2 class="panel-title">Credenciais demonstrativas</h2>
+                      <p class="panel-meta">Ambiente acadêmico local · sem autenticação em servidor</p>
+                    </div>
+                  </div>
+
+                  <div class="admin-example-box">
+                    <div class="admin-example-header">
+                      <strong>Acesso de exemplo</strong>
+                      <span class="panel-meta">Livre para avaliação</span>
+                    </div>
+                    <div class="admin-example-creds">
+                      <div>
+                        <span class="detail-label">Usuário</span>
+                        <code class="font-mono admin-cred-code">admin@arcorota.demo</code>
+                      </div>
+                      <div>
+                        <span class="detail-label">Senha</span>
+                        <code class="font-mono admin-cred-code">adm2026</code>
+                      </div>
+                    </div>
+                    <div class="admin-example-actions">
+                      <button type="button" id="admin-fill-example-btn" class="btn btn-secondary">Preencher acesso</button>
+                      <button type="button" id="admin-quick-enter-btn" class="btn btn-primary">Entrar com acesso exemplo</button>
+                    </div>
+                  </div>
+
+                  <form id="admin-login-form" class="form-grid-single" novalidate>
+                    <div class="form-field">
+                      <label for="admin-login-user" class="form-label">Usuário administrativo</label>
+                      <input type="text" id="admin-login-user" class="form-control" placeholder="admin@arcorota.demo ou admin" autocomplete="username" required />
+                    </div>
+                    <div class="form-field">
+                      <label for="admin-login-pass" class="form-label">Senha de acesso</label>
+                      <input type="password" id="admin-login-pass" class="form-control" placeholder="Digite a senha exemplo (adm2026)" autocomplete="current-password" required />
+                    </div>
+                    <span id="err-admin-login" class="field-error"></span>
+                    <div class="form-actions">
+                      <button type="submit" class="btn btn-primary">Liberar menu administrativo</button>
+                      <button type="button" id="admin-login-back-btn" class="btn btn-secondary">Voltar para acompanhar</button>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="panel login-side-card">
+                  <div>
+                    <p class="page-hero-kicker" style="color: #7dd3fc">O que há no painel</p>
+                    <h2 class="panel-title" style="font-size: 1.3rem; margin-top: 6px">Uma visão completa da operação escolar</h2>
+                  </div>
+                  <ul class="login-side-list">
+                    <li>
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                      <span><strong>Painel geral:</strong> indicadores de frota, alunos, escolas e rotas em um só lugar.</span>
+                    </li>
+                    <li>
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6a4 4 0 0 0 0-8H10a4 4 0 0 1 0-8h6"/></svg>
+                      <span><strong>Rotas e paradas:</strong> itinerários com pontos de embarque ordenados e cor no mapa.</span>
+                    </li>
+                    <li>
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                      <span><strong>Segurança e LGPD:</strong> diretrizes de privacidade para uma futura implantação real.</span>
+                    </li>
+                    <li>
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+                      <span><strong>Relatórios:</strong> consolidados por escola, rota e bairro com impressão.</span>
+                    </li>
+                  </ul>
+                  <a class="btn btn-hero-secondary" href="./apresentacao.html" target="_blank" rel="noopener" style="align-self: flex-start">
+                    Abrir apresentação do projeto
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== RELATÓRIOS ==================== -->
+          <section id="view-relatorios" class="view-section" aria-labelledby="heading-relatorios" hidden>
+            <div class="page-hero-band">
+              <div class="page-hero-inner">
+                <div class="page-hero-copy">
+                  <p class="page-hero-kicker">Consolidado operacional · Arcoverde-PE</p>
+                  <h1 id="heading-relatorios" class="page-hero-title">Relatórios gerenciais</h1>
+                  <p class="page-hero-subtitle">Consolidado automático dos cadastros armazenados localmente, pronto para análise e impressão.</p>
+                </div>
+                <div class="page-hero-actions no-print">
+                  <button type="button" id="print-reports-btn" class="btn btn-hero-primary">Imprimir relatórios</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="view-body">
+              <div class="print-header" hidden>
+                <h2>ÔnibusRota Escolar — Relatório demonstrativo (Arcoverde-PE)</h2>
+                <p id="print-timestamp"></p>
+              </div>
+              <div id="reports-container" class="reports-grid"></div>
+            </div>
+          </section>
+
+          <!-- ==================== CONFIGURAÇÕES ==================== -->
+          <section id="view-configuracoes" class="view-section" aria-labelledby="heading-configuracoes" hidden>
+            <div class="page-hero-band">
+              <div class="page-hero-inner">
+                <div class="page-hero-copy">
+                  <p class="page-hero-kicker">Preferências e LGPD · ETE Arcoverde-PE</p>
+                  <h1 id="heading-configuracoes" class="page-hero-title">Configurações, privacidade e projeto</h1>
+                  <p class="page-hero-subtitle">Gerenciamento do armazenamento local, parâmetros da simulação e diretrizes de segurança da informação.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="view-body">
+              <div class="config-grid">
+                <div class="panel">
+                  <div class="panel-header">
+                    <h2 class="panel-title">Armazenamento local</h2>
+                    <span class="panel-meta">Persistência no navegador</span>
+                  </div>
+                  <p class="panel-body-text">
+                    Rotas, veículos, motoristas, alunos e escolas ficam salvos no LocalStorage deste navegador e permanecem disponíveis após atualizar a página.
+                  </p>
+                  <div id="storage-stats" class="storage-stats-grid"></div>
+                  <div class="form-actions">
+                    <button type="button" id="cfg-restore-demo-btn" class="btn btn-primary">Restaurar dados demo</button>
+                    <button type="button" id="cfg-export-json-btn" class="btn btn-secondary">Exportar JSON</button>
+                    <button type="button" id="cfg-import-json-btn" class="btn btn-secondary">Importar JSON</button>
+                    <input type="file" id="cfg-import-file" accept="application/json" hidden />
+                    <button type="button" id="cfg-clear-all-btn" class="btn btn-danger">Limpar todos os dados</button>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-header">
+                    <h2 class="panel-title">Parâmetros da simulação</h2>
+                    <span class="panel-meta">Controle da movimentação no mapa</span>
+                  </div>
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label for="cfg-sim-speed" class="form-label">Velocidade dos ônibus</label>
+                      <select id="cfg-sim-speed" class="form-control">
+                        <option value="0.25">Bem lento (ideal para demonstração)</option>
+                        <option value="0.5">Lento</option>
+                        <option value="1">Normal (padrão)</option>
+                        <option value="2.5">Rápido</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="cfg-map-provider" class="form-label">Provedor de mapa padrão</label>
+                      <select id="cfg-map-provider" class="form-control">
+                        <option value="leaflet">Leaflet + OpenStreetMap (padrão)</option>
+                        <option value="google">Google Maps (embed alternativo)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-actions" style="margin-top: 14px">
+                    <button type="button" id="cfg-save-prefs-btn" class="btn btn-primary">Salvar preferências</button>
+                  </div>
+                </div>
+
+                <div class="panel panel-full">
+                  <div class="panel-header">
+                    <h2 class="panel-title">Segurança, privacidade e adequação à LGPD</h2>
+                    <span class="panel-meta">Requisitos para implantação real</span>
+                  </div>
+                  <p class="panel-body-text">
+                    <strong>Aviso importante:</strong> este protótipo acadêmico não deve ser utilizado com dados pessoais reais de estudantes, responsáveis ou motoristas. Uma futura implantação deverá contemplar obrigatoriamente:
+                  </p>
+                  <ul class="security-checklist">
+                    <li><strong>Autenticação segura:</strong> senhas com hash (bcrypt/Argon2) e expiração de sessão.</li>
+                    <li><strong>Controle de acesso (RBAC):</strong> perfis para secretaria, escola, motorista e responsável.</li>
+                    <li><strong>Banco de dados protegido:</strong> servidor centralizado, backups e criptografia em repouso.</li>
+                    <li><strong>Proteção de dados pessoais:</strong> minimização da coleta e termos de consentimento.</li>
+                    <li><strong>Comunicação segura:</strong> tráfego exclusivo via HTTPS/TLS.</li>
+                    <li><strong>Auditoria:</strong> registro de acessos e alterações em cadastros sensíveis.</li>
+                  </ul>
+                </div>
+
+                <div class="panel panel-full">
+                  <div class="panel-header">
+                    <h2 class="panel-title">Sobre o projeto — ÔnibusRota Escolar</h2>
+                    <a class="btn-link" href="./apresentacao.html" target="_blank" rel="noopener">Ver apresentação completa ↗</a>
+                  </div>
+                  <div class="credits-grid">
+                    <div>
+                      <p class="credit-label">Instituição de ensino</p>
+                      <p class="credit-value">ETE — Escola Técnica Estadual Arcoverde-PE</p>
+                    </div>
+                    <div>
+                      <p class="credit-label">Professor orientador</p>
+                      <p class="credit-value">Wellygton Carvalho</p>
+                    </div>
+                    <div>
+                      <p class="credit-label">Equipe de desenvolvimento</p>
+                      <p class="credit-value">Daniel · Gabriela · Matheus · Nicolas · Paulo Kayko</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="site-footer no-print">
+          <div class="site-footer-inner">
+            <div class="site-footer-brand">
+              <strong>ÔnibusRota Escolar</strong>
+              <span>ETE — Escola Técnica Estadual Arcoverde-PE · Prof. Wellygton Carvalho</span>
+            </div>
+            <nav class="site-footer-links" aria-label="Links rápidos do rodapé">
+              <button type="button" class="footer-link-btn" data-nav="area-aluno">Acompanhar</button>
+              <button type="button" class="footer-link-btn" data-nav="mapa">Linhas e horários</button>
+              <a class="footer-link-btn" href="./apresentacao.html" target="_blank" rel="noopener">Apresentação ↗</a>
+              <button type="button" class="footer-link-btn" data-admin-entry="true" data-view="admin-login">Acesso ADM</button>
+              <button type="button" id="footer-help-btn" class="footer-link-btn">Ajuda</button>
+            </nav>
+          </div>
+        </footer>
       </div>
     </div>
-  </section>
 
-  <section class="page-section" id="page-linhas">
-    <div class="section-heading"><div><span class="eyebrow">PLANEJAMENTO</span><h2>Linhas e horários</h2><p>Consulte os pontos previstos para cada itinerário demonstrativo.</p></div></div>
-    <div class="route-cards" id="routeCards"></div>
-    <div class="notice"><b>Importante:</b> horários ilustrativos baseados no arquivo de demonstração enviado. Não representam uma tabela oficial de transporte escolar.</div>
-  </section>
-
-  <section class="page-section" id="page-motorista">
-    <div class="section-heading"><div><span class="eyebrow">ACESSO OPERACIONAL</span><h2>Painel do motorista</h2><p>Interface de demonstração para compartilhar a localização do veículo durante a viagem.</p></div><span class="demo-tag">PROTÓTIPO</span></div>
-    <div class="driver-layout">
-      <div class="panel driver-card">
-        <div class="driver-top"><span class="driver-icon">🧭</span><div><b>Compartilhamento de GPS</b><small>O navegador solicitará permissão de localização.</small></div></div>
-        <label for="driverRoute">Linha vinculada</label><select id="driverRoute"><option>ST-01</option><option>ST-02</option><option>ST-03</option></select>
-        <button class="btn btn-primary full" id="gpsStart">Iniciar compartilhamento de localização</button>
-        <button class="btn btn-outline full" id="gpsStop" disabled>Encerrar compartilhamento</button>
-        <p class="feedback" id="gpsFeedback">GPS ainda não iniciado.</p>
+    <!-- Modal genérico -->
+    <div id="app-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-dialog" id="modal-dialog">
+        <div class="modal-header">
+          <h2 id="modal-title" class="modal-title">Detalhes</h2>
+          <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Fechar janela">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+        <div id="modal-footer" class="modal-footer"></div>
       </div>
-      <div class="panel driver-info"><h3>Como funciona na versão conectada?</h3><ul><li>Motorista inicia a viagem e autoriza o GPS.</li><li>A localização é enviada ao servidor em intervalos regulares.</li><li>Alunos e responsáveis visualizam a posição e a previsão de chegada.</li><li>Gestores acompanham veículos, rotas e ocorrências.</li></ul><p>Esta versão estática não envia coordenadas para um servidor. O GPS real só aparece neste navegador.</p></div>
     </div>
-  </section>
 
-  <section class="page-section" id="page-gestao">
-    <div class="section-heading"><div><span class="eyebrow">ADMINISTRAÇÃO</span><h2>Visão geral da operação</h2><p>Resumo ilustrativo dos cadastros e indicadores do projeto.</p></div></div>
-    <div class="admin-grid">
-      <div class="metric"><span>Linhas cadastradas</span><b>03</b><small>Dados de demonstração</small></div>
-      <div class="metric"><span>Veículos no protótipo</span><b>03</b><small>Identificadores simulados</small></div>
-      <div class="metric"><span>Escolas de referência</span><b>10</b><small>Arcoverde-PE</small></div>
-      <div class="metric"><span>Ocorrências abertas</span><b>01</b><small>Exemplo ilustrativo</small></div>
+    <!-- Busca global -->
+    <div id="search-overlay" class="search-overlay" hidden>
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+        <div class="search-input-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <label for="search-input" class="sr-only" id="search-title">Buscar cadastros</label>
+          <input id="search-input" class="search-input" type="search" placeholder="Buscar aluno, rota, veículo, escola ou motorista..." autocomplete="off" />
+          <kbd class="font-mono" style="font-size: 0.7rem; color: #6b7b91">ESC</kbd>
+        </div>
+        <div id="search-results" class="search-results"></div>
+        <div class="search-hint">
+          <span>↑ ↓ navegar</span>
+          <span>Enter abrir</span>
+          <span>Esc fechar</span>
+        </div>
+      </div>
     </div>
-    <div class="panel admin-table"><h3>Cadastro de linhas</h3><div class="table-wrap"><table><thead><tr><th>Linha</th><th>Itinerário</th><th>Veículo</th><th>Turno</th><th>Situação</th></tr></thead><tbody>
-      <tr><td>ST-01</td><td>Centro → São Cristóvão → ETE</td><td>BUS-01</td><td>Manhã</td><td><span class="table-demo">Demonstração</span></td></tr>
-      <tr><td>ST-02</td><td>Boa Esperança → Centro → ETE</td><td>BUS-02</td><td>Manhã</td><td><span class="table-demo">Demonstração</span></td></tr>
-      <tr><td>ST-03</td><td>Santa Luzia → São Miguel → Centro</td><td>BUS-03</td><td>Manhã</td><td><span class="table-demo">Demonstração</span></td></tr>
-    </tbody></table></div></div>
-  </section>
 
-  <section class="cta">
-    <div><span class="eyebrow">ONIBUSROTA ESCOLAR</span><h2>Mais informação para uma rotina mais tranquila.</h2><p>Uma plataforma para aproximar famílias, motoristas e gestão do transporte escolar.</p></div>
-    <button class="btn btn-primary" data-goto="acompanhar">Consultar uma rota →</button>
-  </section>
-</main>
-<footer><a class="brand footer-brand" href="#"><span class="brand-icon">🚌</span><span><b>OnibusRota</b><small>ESCOLAR</small></span></a><p>© 2026 OnibusRota Escolar · Protótipo demonstrativo</p><span>Arcoverde · PE</span></footer>
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-<div class="toast" id="toast" role="status"></div>
-<div class="modal-backdrop" id="helpModal"><div class="modal"><button class="modal-close" id="closeHelp">×</button><span class="eyebrow">CENTRAL DE AJUDA</span><h2>Como acompanhar?</h2><p>Escolha a linha na seção “Acompanhar”. O mapa mostra os pontos cadastrados e a posição ilustrativa do ônibus.</p><p><b>Atenção:</b> para funcionamento real, o sistema precisa de servidor, banco de dados, autenticação e aplicativo ou navegador do motorista enviando GPS.</p><button class="btn btn-primary full" id="understood">Entendi</button></div></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="app.js"></script>
-</body></html>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

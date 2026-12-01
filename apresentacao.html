@@ -1,0 +1,3150 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ÔnibusRota Escolar — Apresentação do Projeto</title>
+    <meta name="description" content="Apresentação do projeto ÔnibusRota Escolar — sistema web demonstrativo de gestão do transporte escolar de Arcoverde-PE." />
+    <meta name="theme-color" content="#0b2244" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy-950: #061428;
+        --navy-900: #081a33;
+        --navy-800: #0b2244;
+        --navy-700: #0f3264;
+        --navy-600: #154284;
+        --sky: #4fd1f9;
+        --sky-soft: #d8f3fd;
+        --amber: #f5b92b;
+        --amber-soft: #fdf0cd;
+        --canvas: #f4f6fb;
+        --surface: #ffffff;
+        --ink: #0f1b2d;
+        --ink-2: #46566d;
+        --muted: #6b7b91;
+        --line: #e2e8f1;
+        --blue: #1d4ed8;
+        --blue-soft: #e8efff;
+        --green: #15803d;
+        --green-soft: #e8f8ee;
+        --red: #b42318;
+        --red-soft: #fef2f1;
+        --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+        --font-body: 'Public Sans', system-ui, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--navy-950);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--sky);
+        outline-offset: 3px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+      }
+
+      /* ---------------- Estrutura ---------------- */
+      .deck {
+        position: relative;
+        min-height: 100vh;
+      }
+
+      .slide {
+        display: none;
+        position: relative;
+        min-height: 100vh;
+        padding: 64px 72px 110px;
+        background: var(--canvas);
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      .slide.is-active {
+        display: flex;
+        flex-direction: column;
+        animation: slide-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      @keyframes slide-in {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+      }
+
+      .slide::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 6px;
+        background: linear-gradient(90deg, var(--amber) 0 18%, var(--sky) 18% 42%, transparent 42%);
+        opacity: 0.9;
+      }
+
+      .slide-dark {
+        background: radial-gradient(circle at 78% 28%, rgba(79, 209, 249, 0.16) 0%, transparent 46%),
+          linear-gradient(140deg, var(--navy-900) 0%, var(--navy-700) 58%, var(--navy-600) 100%);
+        color: #fff;
+      }
+
+      .slide-dark::before {
+        background: linear-gradient(90deg, var(--amber) 0 12%, rgba(255, 255, 255, 0.25) 12% 30%, transparent 30%);
+      }
+
+      .slide-dark::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(148, 197, 255, 0.16) 1px, transparent 1px);
+        background-size: 28px 28px;
+        mask-image: radial-gradient(circle at 80% 40%, #000 0%, transparent 65%);
+        pointer-events: none;
+      }
+
+      .slide-inner {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1240px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+        flex: 1;
+      }
+
+      .slide-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 0;
+      }
+
+      .deck-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 0.86rem;
+        letter-spacing: -0.02em;
+      }
+
+      .deck-brand small {
+        display: block;
+        font-size: 0.56rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        color: var(--muted);
+      }
+
+      .slide-dark .deck-brand small {
+        color: rgba(203, 224, 250, 0.7);
+      }
+
+      .brand-bus {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #fff;
+        border: 1px solid var(--line);
+        flex-shrink: 0;
+      }
+
+      .slide-dark .brand-bus {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .topic-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid var(--line);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: var(--ink-2);
+      }
+
+      .topic-tag strong {
+        color: var(--blue);
+      }
+
+      .slide-dark .topic-tag {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.2);
+        color: rgba(226, 238, 255, 0.9);
+      }
+
+      .slide-dark .topic-tag strong {
+        color: var(--sky);
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-display);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin-bottom: 12px;
+      }
+
+      .kicker::before {
+        content: '';
+        width: 22px;
+        height: 3px;
+        border-radius: 3px;
+        background: var(--amber);
+      }
+
+      .slide-dark .kicker {
+        color: var(--sky);
+      }
+
+      .slide h1,
+      .slide h2 {
+        font-family: var(--font-display);
+        letter-spacing: -0.035em;
+        line-height: 1.05;
+        margin: 0;
+        text-wrap: balance;
+      }
+
+      .slide h2 {
+        font-size: clamp(1.9rem, 3vw, 2.85rem);
+        font-weight: 800;
+        max-width: 20ch;
+      }
+
+      .lead {
+        margin-top: 14px;
+        font-size: 1.02rem;
+        line-height: 1.65;
+        color: var(--ink-2);
+        max-width: 58ch;
+      }
+
+      .slide-dark .lead {
+        color: rgba(226, 238, 255, 0.86);
+      }
+
+      .slide-foot {
+        margin-top: 0;
+        padding-top: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 0.72rem;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+      }
+
+      .slide-dark .slide-foot {
+        color: rgba(203, 224, 250, 0.7);
+        border-color: rgba(255, 255, 255, 0.14);
+      }
+
+      .cols {
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        gap: 44px;
+        align-items: start;
+      }
+
+      .cols-wide {
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      }
+
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      /* ---------------- Componentes ---------------- */
+      .bullets {
+        list-style: none;
+        margin: 20px 0 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      .bullets li {
+        position: relative;
+        padding-left: 26px;
+        font-size: 0.92rem;
+        line-height: 1.55;
+        color: var(--ink-2);
+      }
+
+      .bullets li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 8px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--amber);
+        box-shadow: 0 0 0 4px rgba(245, 185, 43, 0.16);
+      }
+
+      .bullets strong {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .slide-dark .bullets li {
+        color: rgba(226, 238, 255, 0.86);
+      }
+
+      .slide-dark .bullets strong {
+        color: #fff;
+      }
+
+      .checklist {
+        list-style: none;
+        margin: 18px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 9px;
+      }
+
+      .checklist li {
+        position: relative;
+        padding-left: 26px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: var(--ink-2);
+      }
+
+      .checklist li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        top: 1px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: var(--green-soft);
+        color: var(--green);
+        font-size: 0.65rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .checklist.is-risk li::before {
+        content: '!';
+        background: var(--red-soft);
+        color: var(--red);
+      }
+
+      .icon-cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .icon-cards.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .icon-card {
+        padding: 16px;
+        border-radius: 14px;
+        background: #fff;
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 26px -22px rgba(15, 27, 45, 0.45);
+      }
+
+      .icon-card .ic {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: var(--blue-soft);
+        color: var(--blue);
+        margin-bottom: 10px;
+      }
+
+      .icon-card .ic.amber {
+        background: var(--amber-soft);
+        color: #9a6207;
+      }
+
+      .icon-card .ic.green {
+        background: var(--green-soft);
+        color: var(--green);
+      }
+
+      .icon-card .ic.sky {
+        background: var(--sky-soft);
+        color: #0369a1;
+      }
+
+      .icon-card strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 0.9rem;
+        margin-bottom: 3px;
+      }
+
+      .icon-card span {
+        display: block;
+        font-size: 0.78rem;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .stat {
+        padding: 16px;
+        border-radius: 14px;
+        background: #fff;
+        border: 1px solid var(--line);
+      }
+
+      .stat strong {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 1.9rem;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--navy-800);
+      }
+
+      .stat span {
+        display: block;
+        margin-top: 6px;
+        font-size: 0.76rem;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+
+      .slide-dark .stat {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(255, 255, 255, 0.16);
+      }
+
+      .slide-dark .stat strong {
+        color: #fff;
+      }
+
+      .slide-dark .stat span {
+        color: rgba(203, 224, 250, 0.75);
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        font-family: var(--font-display);
+        font-size: 0.76rem;
+        font-weight: 700;
+        background: #fff;
+        border: 1px solid var(--line);
+        color: var(--ink-2);
+      }
+
+      .pill.blue {
+        background: var(--blue-soft);
+        border-color: #cfdffc;
+        color: #1e40af;
+      }
+
+      .pill.amber {
+        background: var(--amber-soft);
+        border-color: #f4dca2;
+        color: #8a5305;
+      }
+
+      .pill.green {
+        background: var(--green-soft);
+        border-color: #c9ecd6;
+        color: #166534;
+      }
+
+      .pill.red {
+        background: var(--red-soft);
+        border-color: #f6d3cf;
+        color: #991b1b;
+      }
+
+      .slide-dark .pill {
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(255, 255, 255, 0.18);
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      /* Moldura de navegador com screenshot */
+      .browser-frame {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid #d7e0ec;
+        background: #fff;
+        box-shadow: 0 34px 60px -38px rgba(6, 20, 40, 0.6);
+      }
+
+      .browser-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        background: #f1f5fa;
+        border-bottom: 1px solid #e2e8f1;
+      }
+
+      .browser-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #d3dce8;
+      }
+
+      .browser-dot:nth-child(1) {
+        background: #fca5a5;
+      }
+
+      .browser-dot:nth-child(2) {
+        background: #fcd34d;
+      }
+
+      .browser-dot:nth-child(3) {
+        background: #86efac;
+      }
+
+      .browser-url {
+        margin-left: 8px;
+        flex: 1;
+        padding: 3px 9px;
+        border-radius: 6px;
+        background: #fff;
+        border: 1px solid #e2e8f1;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .browser-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .shot-caption {
+        margin-top: 9px;
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .phone-frame {
+        width: 232px;
+        margin: 0 auto;
+        padding: 9px;
+        border-radius: 26px;
+        background: var(--navy-900);
+        box-shadow: 0 30px 50px -28px rgba(6, 20, 40, 0.7);
+      }
+
+      .phone-frame img {
+        display: block;
+        width: 100%;
+        border-radius: 18px;
+      }
+
+      /* Formulário mock */
+      .mock {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+      }
+
+      .mock-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 12px;
+      }
+
+      .mock-head strong {
+        font-family: var(--font-display);
+        font-size: 0.85rem;
+      }
+
+      .mock-head span {
+        font-size: 0.68rem;
+        color: var(--muted);
+      }
+
+      .mock-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .mock-field span {
+        display: block;
+        font-size: 0.64rem;
+        font-weight: 700;
+        color: var(--ink-2);
+        margin-bottom: 3px;
+      }
+
+      .mock-input {
+        display: flex;
+        align-items: center;
+        height: 30px;
+        padding: 0 8px;
+        border-radius: 7px;
+        border: 1px solid #d8e1ec;
+        background: #fbfcfe;
+        font-size: 0.7rem;
+        color: var(--ink-2);
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      .mock-input.is-focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+      }
+
+      .mock-input.is-error {
+        border-color: #e7a7a1;
+        background: #fff7f6;
+      }
+
+      .mock-actions {
+        display: flex;
+        gap: 7px;
+        margin-top: 12px;
+      }
+
+      .mock-btn {
+        display: inline-flex;
+        align-items: center;
+        height: 30px;
+        padding: 0 12px;
+        border-radius: 7px;
+        background: var(--blue);
+        color: #fff;
+        font-family: var(--font-display);
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+
+      .mock-btn.ghost {
+        background: #fff;
+        border: 1px solid var(--line);
+        color: var(--ink-2);
+      }
+
+      /* Tabela mock */
+      .mock-table {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .mock-row {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 0.9fr;
+        gap: 10px;
+        align-items: center;
+        padding: 9px 14px;
+        border-bottom: 1px solid #eef2f7;
+        font-size: 0.74rem;
+      }
+
+      .mock-row:last-child {
+        border-bottom: 0;
+      }
+
+      .mock-row.head {
+        background: #f7f9fc;
+        font-family: var(--font-display);
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .mock-row strong {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .mock-row .mono {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--muted);
+      }
+
+      .dot-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--green);
+      }
+
+      .dot-status::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .dot-status.warn {
+        color: #a16207;
+      }
+
+      .dot-status.bad {
+        color: var(--red);
+      }
+
+      /* Fluxo */
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 26px;
+        position: relative;
+        margin-top: 6px;
+      }
+
+      .flow-step {
+        position: relative;
+        padding: 15px 13px;
+        border-radius: 12px;
+        background: #fff;
+        border: 1px solid var(--line);
+      }
+
+      .flow-step::after {
+        content: '→';
+        position: absolute;
+        right: -19px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #b9c6d8;
+        font-size: 0.9rem;
+      }
+
+      .flow-step:last-child::after {
+        display: none;
+      }
+
+      .flow-step b {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        color: var(--blue);
+        margin-bottom: 5px;
+      }
+
+      .flow-step strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 0.82rem;
+        margin-bottom: 3px;
+      }
+
+      .flow-step span {
+        font-size: 0.72rem;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+
+      /* Mapa mock */
+      .map-mock {
+        position: relative;
+        height: 300px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid #d7e0ec;
+        background: linear-gradient(160deg, #eaf2ea, #f4f7f2);
+        box-shadow: 0 26px 50px -34px rgba(6, 20, 40, 0.55);
+      }
+
+      .map-mock svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .map-label {
+        position: absolute;
+        z-index: 2;
+        padding: 4px 8px;
+        border-radius: 6px;
+        background: #fff;
+        border: 1px solid var(--line);
+        font-family: var(--font-display);
+        font-size: 0.62rem;
+        font-weight: 700;
+        box-shadow: 0 4px 10px -6px rgba(15, 27, 45, 0.4);
+      }
+
+      .map-label.bus {
+        background: var(--amber);
+        border-color: #0f172a;
+        font-family: var(--font-mono);
+        color: #0f172a;
+      }
+
+      .map-label.school {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #fff;
+      }
+
+      /* Paleta */
+      .palette {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .swatch {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+
+      .swatch div {
+        height: 58px;
+      }
+
+      .swatch p {
+        margin: 0;
+        padding: 7px 9px;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        color: var(--muted);
+      }
+
+      .swatch p strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 0.68rem;
+        color: var(--ink);
+        margin-bottom: 1px;
+      }
+
+      /* Timeline */
+      .roadmap {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        counter-reset: step;
+      }
+
+      .roadmap-item {
+        position: relative;
+        padding: 16px 16px 16px 18px;
+        border-radius: 14px;
+        background: #fff;
+        border: 1px solid var(--line);
+        counter-increment: step;
+      }
+
+      .roadmap-item::before {
+        content: '0' counter(step);
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--blue);
+        margin-bottom: 8px;
+      }
+
+      .roadmap-item strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 0.86rem;
+        margin-bottom: 4px;
+      }
+
+      .roadmap-item span {
+        font-size: 0.76rem;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      .roadmap-item .eta {
+        display: inline-block;
+        margin-top: 9px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: var(--blue-soft);
+        color: #1e40af;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+      }
+
+      /* Citação / destaque */
+      .highlight {
+        padding: 20px 22px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--amber);
+      }
+
+      .highlight p {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        line-height: 1.5;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .highlight span {
+        display: block;
+        margin-top: 8px;
+        font-size: 0.76rem;
+        color: var(--muted);
+      }
+
+      /* Capa */
+      .cover {
+        justify-content: center;
+      }
+
+      .cover .slide-inner {
+        justify-content: space-between;
+        gap: 26px;
+      }
+
+      .cover .cover-grid {
+        align-items: center;
+      }
+
+      .cover h1 {
+        font-size: clamp(2.6rem, 5.6vw, 4.6rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.045em;
+        max-width: 16ch;
+      }
+
+      .cover h1 em {
+        font-style: normal;
+        color: var(--sky);
+      }
+
+      .cover-meta {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        flex-wrap: wrap;
+        margin-top: 6px;
+        font-size: 0.82rem;
+        color: rgba(226, 238, 255, 0.8);
+      }
+
+      .cover-meta .meta-label {
+        display: block;
+        margin-bottom: 3px;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(203, 224, 250, 0.65);
+      }
+
+      .cover-meta strong {
+        display: block;
+        color: #fff;
+        font-family: var(--font-display);
+        font-size: 0.86rem;
+      }
+
+      .cover-meta .sep {
+        width: 1px;
+        height: 30px;
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .cover-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 50px;
+        align-items: center;
+      }
+
+      .cover-art {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 320px;
+      }
+
+      .cover-orbit {
+        position: absolute;
+        border: 1px solid rgba(148, 197, 255, 0.24);
+        border-radius: 50%;
+      }
+
+      .cover-orbit.one {
+        width: 320px;
+        height: 240px;
+        transform: rotate(-14deg);
+      }
+
+      .cover-orbit.two {
+        width: 230px;
+        height: 170px;
+        transform: rotate(-14deg);
+      }
+
+      .cover-bus {
+        position: relative;
+        z-index: 2;
+        filter: drop-shadow(0 22px 26px rgba(3, 12, 26, 0.5));
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      .cover-card {
+        position: absolute;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 13px;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--ink);
+        box-shadow: 0 18px 32px -16px rgba(3, 12, 26, 0.7);
+        font-size: 0.72rem;
+      }
+
+      .cover-card strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 0.74rem;
+      }
+
+      .cover-card span {
+        color: var(--muted);
+        font-size: 0.68rem;
+      }
+
+      .cover-card.top {
+        top: 14px;
+        left: 0;
+      }
+
+      .cover-card.bottom {
+        bottom: 10px;
+        right: 0;
+      }
+
+      .cover-card .mini-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--green-soft);
+        color: var(--green);
+        flex-shrink: 0;
+      }
+
+      .cover-card .mini-icon.blue {
+        background: var(--blue-soft);
+        color: var(--blue);
+      }
+
+      /* Conclusão */
+      .closing-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .credits {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .credit {
+        padding: 12px 14px;
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .credit span {
+        display: block;
+        font-size: 0.66rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(203, 224, 250, 0.7);
+      }
+
+      .credit strong {
+        display: block;
+        margin-top: 3px;
+        font-family: var(--font-display);
+        font-size: 0.84rem;
+        color: #fff;
+      }
+
+      .thanks {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+      }
+
+      .thanks em {
+        font-style: normal;
+        color: var(--sky);
+      }
+
+      /* ---------------- Controles ---------------- */
+      .deck-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.12);
+        z-index: 40;
+      }
+
+      .deck-progress span {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--amber), var(--sky));
+        transition: width 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .controls {
+        position: fixed;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        z-index: 45;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(226, 232, 241, 0.9);
+        box-shadow: 0 18px 40px -18px rgba(6, 20, 40, 0.55);
+        backdrop-filter: blur(10px);
+      }
+
+      .ctrl-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-width: 36px;
+        height: 36px;
+        padding: 0 10px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: var(--ink-2);
+        font-family: var(--font-display);
+        font-size: 0.76rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .ctrl-btn:hover {
+        background: #eef2f8;
+        color: var(--ink);
+      }
+
+      .ctrl-btn.primary {
+        background: var(--navy-800);
+        color: #fff;
+        padding: 0 14px;
+      }
+
+      .ctrl-btn.primary:hover {
+        background: var(--navy-700);
+      }
+
+      .ctrl-btn:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+
+      .ctrl-btn:disabled:hover {
+        background: transparent;
+        color: var(--ink-2);
+      }
+
+      .ctrl-btn:focus-visible,
+      .overview-item:focus-visible,
+      .overview-close:focus-visible {
+        outline: 2px solid var(--sky);
+        outline-offset: 2px;
+      }
+
+      .ctrl-count {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--muted);
+        padding: 0 8px;
+        min-width: 74px;
+        text-align: center;
+      }
+
+      .ctrl-count strong {
+        color: var(--ink);
+      }
+
+      .ctrl-sep {
+        width: 1px;
+        height: 20px;
+        background: var(--line);
+        margin: 0 2px;
+      }
+
+      /* Overview */
+      .overview[hidden],
+      .notes[hidden] {
+        display: none;
+      }
+
+      .overview {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        background: rgba(6, 20, 40, 0.82);
+        backdrop-filter: blur(8px);
+        padding: 36px;
+        overflow-y: auto;
+      }
+
+      .overview-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+
+      .overview-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+        color: #fff;
+      }
+
+      .overview-head h2 {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        margin: 0;
+      }
+
+      .overview-head p {
+        margin: 4px 0 0;
+        font-size: 0.82rem;
+        color: rgba(203, 224, 250, 0.75);
+      }
+
+      .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .overview-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 14px;
+        border-radius: 12px;
+        background: #fff;
+        border: 1px solid transparent;
+        text-align: left;
+      }
+
+      .overview-item:hover {
+        border-color: var(--amber);
+      }
+
+      .overview-item.is-current {
+        border-color: var(--sky);
+        box-shadow: 0 0 0 2px rgba(79, 209, 249, 0.4);
+      }
+
+      .overview-item b {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        color: var(--blue);
+      }
+
+      .overview-item strong {
+        font-family: var(--font-display);
+        font-size: 0.82rem;
+        line-height: 1.3;
+        color: var(--ink);
+      }
+
+      .overview-close {
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border-radius: 9px;
+        padding: 8px 14px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      /* Notas do apresentador */
+      .notes {
+        position: fixed;
+        left: 50%;
+        bottom: 76px;
+        transform: translateX(-50%);
+        z-index: 44;
+        width: min(760px, calc(100vw - 36px));
+        max-height: 34vh;
+        overflow-y: auto;
+        padding: 14px 18px;
+        border-radius: 12px;
+        background: rgba(8, 26, 51, 0.96);
+        border: 1px solid rgba(148, 197, 255, 0.28);
+        color: rgba(226, 238, 255, 0.9);
+        font-size: 0.82rem;
+        line-height: 1.55;
+        box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.6);
+      }
+
+      .notes strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--sky);
+        margin-bottom: 6px;
+      }
+
+      .notes p {
+        margin: 0 0 6px;
+      }
+
+      .notes p:last-child {
+        margin-bottom: 0;
+      }
+
+      .key-hint {
+        position: fixed;
+        right: 18px;
+        bottom: 24px;
+        z-index: 30;
+        font-size: 0.68rem;
+        color: rgba(15, 27, 45, 0.5);
+        background: rgba(255, 255, 255, 0.7);
+        padding: 4px 9px;
+        border-radius: 6px;
+      }
+
+      .slide-dark .key-hint {
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      /* ---------------- Responsivo ---------------- */
+      /* Telas mais baixas (notebooks e projetores 16:9) */
+      @media (max-height: 840px) {
+        .slide {
+          padding: 40px 56px 96px;
+        }
+
+        .slide-inner {
+          gap: 14px;
+        }
+
+        .slide h2 {
+          font-size: clamp(1.7rem, 2.5vw, 2.35rem);
+        }
+
+        .lead {
+          margin-top: 10px;
+          font-size: 0.92rem;
+          line-height: 1.55;
+        }
+
+        .bullets li,
+        .checklist li {
+          font-size: 0.84rem;
+          line-height: 1.45;
+        }
+
+        .icon-card {
+          padding: 12px 14px;
+        }
+
+        .flow-step {
+          padding: 11px;
+        }
+
+        .stat strong {
+          font-size: 1.5rem;
+        }
+
+        .slide-foot {
+          padding-top: 12px;
+        }
+      }
+
+      @media (max-height: 720px) {
+        .slide {
+          padding: 26px 40px 86px;
+        }
+
+        .slide h2 {
+          font-size: clamp(1.5rem, 2.2vw, 2rem);
+        }
+
+        .lead {
+          font-size: 0.86rem;
+        }
+
+        .bullets li,
+        .checklist li {
+          font-size: 0.8rem;
+        }
+
+        .deck-brand small {
+          display: none;
+        }
+      }
+
+      @media (max-width: 1080px) {
+        .slide {
+          padding: 46px 36px 104px;
+        }
+
+        .cols,
+        .cover-grid,
+        .closing-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 26px;
+        }
+
+        .slide h2 {
+          max-width: none;
+        }
+
+        .cover-art {
+          min-height: 260px;
+        }
+
+        .overview-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .flow {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .flow-step:nth-child(2)::after {
+          display: none;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .slide {
+          padding: 30px 18px 104px;
+        }
+
+        .slide-head {
+          margin-bottom: 18px;
+        }
+
+        .deck-brand {
+          font-size: 0.76rem;
+        }
+
+        .deck-brand small {
+          display: none;
+        }
+
+        .topic-tag {
+          font-size: 0.62rem;
+          padding: 5px 9px;
+        }
+
+        .slide h2 {
+          font-size: 1.7rem;
+        }
+
+        .lead {
+          font-size: 0.92rem;
+        }
+
+        .stat-row,
+        .icon-cards.three,
+        .palette,
+        .roadmap,
+        .credits,
+        .mock-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .flow {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 12px;
+        }
+
+        .flow-step::after {
+          content: '↓';
+          right: 50%;
+          top: auto;
+          bottom: -16px;
+          transform: translateX(50%);
+        }
+
+        .controls {
+          gap: 2px;
+          padding: 5px;
+          bottom: 10px;
+          max-width: calc(100vw - 16px);
+        }
+
+        .ctrl-btn {
+          padding: 0 8px;
+          font-size: 0.7rem;
+        }
+
+        .ctrl-btn .label {
+          display: none;
+        }
+
+        .ctrl-count {
+          min-width: 58px;
+          padding: 0 4px;
+          font-size: 0.7rem;
+        }
+
+        .overview {
+          padding: 18px;
+        }
+
+        .overview-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .key-hint {
+          display: none;
+        }
+
+        .phone-frame {
+          width: 190px;
+        }
+
+        .slide-foot {
+          font-size: 0.64rem;
+        }
+      }
+
+      @media (max-width: 560px) {
+        #notes-btn,
+        #fullscreen-btn {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* ---------------- Impressão ---------------- */
+      @media print {
+        @page {
+          size: A4 landscape;
+          margin: 0;
+        }
+
+        body {
+          background: #fff;
+        }
+
+        .deck-progress,
+        .controls,
+        .overview,
+        .notes,
+        .key-hint {
+          display: none !important;
+        }
+
+        .slide {
+          display: flex !important;
+          flex-direction: column;
+          height: 100vh;
+          min-height: 0;
+          overflow: hidden;
+          page-break-after: always;
+          break-after: page;
+          padding: 22px 26px;
+          animation: none;
+        }
+
+        .slide-inner {
+          zoom: 0.88;
+          justify-content: space-between;
+        }
+
+        .slide-dark {
+          background: var(--navy-800) !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .slide h2 {
+          font-size: 1.9rem;
+        }
+
+        .lead {
+          font-size: 0.9rem;
+        }
+
+        .browser-frame,
+        .map-mock {
+          box-shadow: none;
+        }
+      }
+    </style>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b2244%27/%3E%3Crect x=%2714%27 y=%2716%27 width=%2736%27 height=%2726%27 rx=%277%27 fill=%27%23FFC833%27/%3E%3Crect x=%2718%27 y=%2721%27 width=%2712%27 height=%279%27 rx=%272%27 fill=%27%231E293B%27/%3E%3Crect x=%2734%27 y=%2721%27 width=%2712%27 height=%279%27 rx=%272%27 fill=%27%2360A5FA%27/%3E%3Ccircle cx=%2723%27 cy=%2745%27 r=%274%27 fill=%27%23F97316%27/%3E%3Ccircle cx=%2741%27 cy=%2745%27 r=%274%27 fill=%27%23F97316%27/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div class="deck-progress" aria-hidden="true"><span id="deck-progress-fill"></span></div>
+    <main class="deck" id="deck">
+
+      <!-- ==================== CAPA ==================== -->
+      <section
+        class="slide cover slide-dark is-active"
+        data-title="Capa"
+        data-notes="Abertura: apresentar o nome do projeto, a instituição e a proposta em uma frase. Em seguida, indicar que a apresentação percorre 20 tópicos, do problema identificado até as melhorias futuras."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true">
+                <svg width="24" height="20" viewBox="0 0 64 52" fill="none">
+                  <rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833" />
+                  <path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316" />
+                  <rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B" />
+                  <rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA" />
+                  <rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA" />
+                  <rect x="47" y="13" width="7" height="12" rx="2" fill="#93C5FD" />
+                  <circle cx="18" cy="42" r="5" fill="#1E293B" />
+                  <circle cx="46" cy="42" r="5" fill="#1E293B" />
+                </svg>
+              </span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Apresentação</strong> · 20 tópicos</span>
+          </div>
+
+          <div class="cover-grid">
+            <div>
+              <p class="kicker">Projeto acadêmico · Arcoverde-PE</p>
+              <h1>ÔnibusRota <em>Escolar</em></h1>
+              <p class="lead" style="font-size: 1.12rem; max-width: 46ch">
+                Sistema web demonstrativo para organizar, centralizar e acompanhar o transporte escolar municipal — da gestão dos cadastros ao mapa com as rotas dos ônibus.
+              </p>
+              <div class="cover-meta">
+                <div><span class="meta-label">Escola</span><strong>ETE Arcoverde — PE</strong></div>
+                <span class="sep" aria-hidden="true"></span>
+                <div><span class="meta-label">Orientação</span><strong>Prof. Wellygton Carvalho</strong></div>
+                <span class="sep" aria-hidden="true"></span>
+                <div><span class="meta-label">Equipe</span><strong>Daniel · Gabriela · Matheus · Nicolas · Paulo Kayko</strong></div>
+              </div>
+            </div>
+
+            <div class="cover-art" aria-hidden="true">
+              <div class="cover-orbit one"></div>
+              <div class="cover-orbit two"></div>
+              <svg class="cover-bus" width="230" height="184" viewBox="0 0 164 132" fill="none">
+                <ellipse cx="82" cy="118" rx="58" ry="7" fill="rgba(3, 12, 26, 0.45)" />
+                <rect x="20" y="24" width="124" height="76" rx="18" fill="#FBBF24" />
+                <path d="M20 72H144V86C144 93.73 137.73 100 130 100H34C26.27 100 20 93.73 20 86V72Z" fill="#F97316" />
+                <rect x="20" y="68" width="124" height="5" fill="#EA580C" />
+                <rect x="28" y="34" width="18" height="28" rx="4" fill="#1E293B" />
+                <rect x="51" y="34" width="24" height="28" rx="4" fill="#60A5FA" />
+                <rect x="79" y="34" width="24" height="28" rx="4" fill="#60A5FA" />
+                <rect x="107" y="34" width="26" height="28" rx="5" fill="#93C5FD" />
+                <path d="M55 38H63L56 58H51L55 38Z" fill="#BAE6FD" opacity="0.55" />
+                <path d="M83 38H91L84 58H79L83 38Z" fill="#BAE6FD" opacity="0.55" />
+                <rect x="139" y="79" width="7" height="10" rx="2" fill="#FEF08A" />
+                <circle cx="48" cy="102" r="13" fill="#1E293B" />
+                <circle cx="48" cy="102" r="5.5" fill="#CBD5E1" />
+                <circle cx="116" cy="102" r="13" fill="#1E293B" />
+                <circle cx="116" cy="102" r="5.5" fill="#CBD5E1" />
+              </svg>
+              <div class="cover-card top">
+                <span class="mini-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+                </span>
+                <div><strong>Monitoramento de rota</strong><span>Visualização simulada</span></div>
+              </div>
+              <div class="cover-card bottom">
+                <span class="mini-icon blue">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                </span>
+                <div><strong>Horários organizados</strong><span>Consulte sua parada</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>Apresentação do projeto · Ambiente demonstrativo</span>
+            <span>Use ← → ou clique nas setas para navegar</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 1. INTRODUÇÃO ==================== -->
+      <section
+        class="slide"
+        data-title="1. Introdução ao projeto"
+        data-notes="Apresentar o nome, a proposta e a ideia principal. Destacar que não é um aplicativo de rastreamento real, e sim uma plataforma demonstrativa que reúne organização, acompanhamento e visualização geográfica. Reforçar a identidade: azul-marinho institucional e âmbar escolar."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true">
+                <svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg>
+              </span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 01</strong> / 20</span>
+          </div>
+
+          <div class="cols">
+            <div>
+              <p class="kicker">O que é o projeto</p>
+              <h2>Um sistema web que reúne o transporte escolar em um só lugar.</h2>
+              <p class="lead">
+                O <strong>ÔnibusRota Escolar</strong> é uma plataforma web demonstrativa de gestão e acompanhamento do transporte escolar de Arcoverde-PE. Ele conecta cadastros, rotas, escolas, motoristas e veículos em uma interface única.
+              </p>
+              <ul class="bullets">
+                <li><strong>Nome e identidade:</strong> “ÔnibusRota” comunica rota e mobilidade; “Escolar” delimita o público.</li>
+                <li><strong>Proposta:</strong> organizar a operação e dar visibilidade ao trajeto do ônibus.</li>
+                <li><strong>Ideia principal:</strong> substituir planilhas e informações dispersas por uma base única e navegável.</li>
+              </ul>
+            </div>
+            <div class="stack">
+              <div class="icon-cards">
+                <div class="icon-card">
+                  <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h8"/></svg></span>
+                  <strong>Organizar</strong>
+                  <span>Cadastros de alunos, escolas, motoristas, veículos e rotas.</span>
+                </div>
+                <div class="icon-card">
+                  <span class="ic amber"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                  <strong>Acompanhar</strong>
+                  <span>Posição simulada do ônibus, previsão de chegada e paradas.</span>
+                </div>
+                <div class="icon-card">
+                  <span class="ic green"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg></span>
+                  <strong>Comunicar</strong>
+                  <span>Painel da gestão, área do motorista e visão do estudante.</span>
+                </div>
+                <div class="icon-card">
+                  <span class="ic sky"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3Z"/><path d="M9 7v13M15 4v13"/></svg></span>
+                  <strong>Localizar</strong>
+                  <span>Mapa de Arcoverde com rotas, escolas e pontos de embarque.</span>
+                </div>
+              </div>
+              <div class="highlight">
+                <p>“Seu ônibus escolar. Na rota, no horário.”</p>
+                <span>Frase que resume a promessa de previsibilidade do projeto.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>01 · Introdução ao projeto</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. PROBLEMA ==================== -->
+      <section
+        class="slide"
+        data-title="2. Problema identificado"
+        data-notes="Explicar que a maior dificuldade não é ter ônibus, e sim saber onde ele está, quem embarca e quem é responsável por cada trecho. Usar exemplos do cotidiano: ligações para a escola, cadernos de anotação, atrasos sem aviso."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 02</strong> / 20</span>
+          </div>
+
+          <div class="cols">
+            <div>
+              <p class="kicker">Diagnóstico</p>
+              <h2>A informação do transporte está espalhada — e isso gera incerteza.</h2>
+              <p class="lead">
+                Escolas, secretaria, motoristas e famílias trabalham com dados separados. Sem uma visão única, o acompanhamento do transporte depende de ligações, mensagens e anotações manuais.
+              </p>
+              <ul class="bullets">
+                <li><strong>Cadastros dispersos:</strong> listas em papel e planilhas desatualizadas.</li>
+                <li><strong>Horários imprevisíveis:</strong> o estudante não sabe se o ônibus já passou.</li>
+                <li><strong>Comunicação lenta:</strong> atrasos e mudanças não chegam a todos.</li>
+                <li><strong>Falta de indicadores:</strong> difícil dimensionar frota, ocupação e demanda.</li>
+              </ul>
+            </div>
+            <div class="stack">
+              <div class="icon-cards">
+                <div class="icon-card"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H7l-3 3V4Z"/></svg></span><strong>Informação fragmentada</strong><span>Cada setor guarda uma parte do dado.</span></div>
+                <div class="icon-card"><span class="ic amber"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><strong>Espera sem previsão</strong><span>Sem referência de chegada no ponto.</span></div>
+                <div class="icon-card"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v13H3z"/><path d="M3 11h18M8 7V4h8v3"/></svg></span><strong>Controle manual</strong><span>Embarques registrados em papel.</span></div>
+                <div class="icon-card"><span class="ic amber"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span><strong>Sem indicadores</strong><span>Decisões sem dados consolidados.</span></div>
+              </div>
+              <div class="highlight">
+                <p>O problema não é a ausência de transporte, mas a ausência de uma visão compartilhada da operação.</p>
+                <span>Ponto de partida para a proposta do sistema.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>02 · Problema identificado</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. JUSTIFICATIVA ==================== -->
+      <section
+        class="slide"
+        data-title="3. Justificativa"
+        data-notes="Conectar o projeto à realidade da comunidade: transporte escolar envolve segurança e frequência às aulas. Destacar também o valor acadêmico: aplicar HTML, CSS, JavaScript e mapas em um problema real do município."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 03</strong> / 20</span>
+          </div>
+
+          <div class="cols">
+            <div>
+              <p class="kicker">Por que criar</p>
+              <h2>Organização também é segurança e acesso à escola.</h2>
+              <p class="lead">
+                O transporte escolar é um serviço essencial: quando funciona bem, garante presença e permanência dos estudantes. O projeto nasce da necessidade de dar transparência e previsibilidade a esse serviço, com uma solução viável para o contexto municipal.
+              </p>
+              <ul class="bullets">
+                <li><strong>Impacto social:</strong> menos faltas e menos espera nas calçadas.</li>
+                <li><strong>Transparência:</strong> gestores, escolas e famílias consultam a mesma informação.</li>
+                <li><strong>Prevenção:</strong> vistorias e CNH vencidas aparecem antes de virarem problema.</li>
+                <li><strong>Valor acadêmico:</strong> aplica conteúdos do curso em um problema real de Arcoverde.</li>
+              </ul>
+            </div>
+            <div class="stack">
+              <div class="stat-row">
+                <div class="stat"><strong>5</strong><span>perfis de usuário atendidos pela proposta</span></div>
+                <div class="stat"><strong>4</strong><span>rotas demonstrativas na cidade</span></div>
+                <div class="stat"><strong>1</strong><span>base única de cadastros</span></div>
+              </div>
+              <div class="browser-frame">
+                <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">onibusrota.local/acompanhar</span></div>
+                <img src="./assets/tela-inicio.png" alt="Tela inicial do sistema ÔnibusRota Escolar" />
+              </div>
+              <p class="shot-caption">Interface pública: o estudante escolhe o bairro e acompanha o ônibus.</p>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>03 · Justificativa</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. OBJETIVOS ==================== -->
+      <section
+        class="slide"
+        data-title="4. Objetivo geral e específicos"
+        data-notes="Ler o objetivo geral e depois os específicos. Enfatizar que o objetivo não é substituir um sistema oficial, mas demonstrar a viabilidade de uma solução web para o município."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 04</strong> / 20</span>
+          </div>
+
+          <div class="cols">
+            <div>
+              <p class="kicker">Objetivo geral</p>
+              <h2>Centralizar a gestão do transporte escolar em uma plataforma web acessível.</h2>
+              <div class="highlight" style="margin-top: 18px">
+                <p>Desenvolver um sistema web demonstrativo que organize os cadastros e permita acompanhar o trajeto dos ônibus escolares de Arcoverde-PE.</p>
+                <span>Objetivo geral do projeto</span>
+              </div>
+              <p class="kicker" style="margin-top: 26px">Objetivos específicos</p>
+              <ul class="checklist">
+                <li>Cadastrar alunos, escolas, motoristas, veículos e rotas.</li>
+                <li>Vincular cada estudante a uma escola, uma rota e um ponto de embarque.</li>
+                <li>Representar as rotas e a frota em um mapa interativo.</li>
+                <li>Simular o deslocamento dos ônibus e a previsão de chegada.</li>
+                <li>Oferecer painel gerencial com indicadores e relatórios.</li>
+                <li>Garantir uso confortável em computador e celular.</li>
+              </ul>
+            </div>
+            <div class="stack">
+              <div class="browser-frame">
+                <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">onibusrota.local/painel</span></div>
+                <img src="./assets/tela-painel.png" alt="Painel administrativo com indicadores do transporte escolar" />
+              </div>
+              <p class="shot-caption">O painel gerencial traduz os objetivos em indicadores acompanháveis.</p>
+              <div class="pill-row">
+                <span class="pill green">Gestão</span>
+                <span class="pill blue">Acompanhamento</span>
+                <span class="pill amber">Localização</span>
+                <span class="pill">Relatórios</span>
+                <span class="pill">Acessibilidade</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>04 · Objetivos</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. PÚBLICO-ALVO ==================== -->
+      <section
+        class="slide"
+        data-title="5. Público-alvo"
+        data-notes="Mostrar que o sistema atende níveis diferentes de acesso: a prefeitura enxerga o todo, a escola enxerga seus alunos, o motorista enxerga sua rota e a família enxerga o embarque. Destacar que cada perfil tem necessidades distintas."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 05</strong> / 20</span>
+          </div>
+
+          <div>
+            <p class="kicker">Quem utiliza</p>
+            <h2>Cinco perfis, uma mesma base de informação.</h2>
+            <p class="lead">Cada usuário enxerga o que precisa: da visão consolidada do município ao ponto de embarque de um estudante.</p>
+          </div>
+
+          <div class="icon-cards three" style="margin-top: 26px">
+            <div class="icon-card">
+              <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6M3 21h18"/></svg></span>
+              <strong>Prefeitura / Secretaria</strong>
+              <span>Visão geral da frota, das rotas e da demanda por escola e bairro. Apoio à decisão e ao planejamento.</span>
+            </div>
+            <div class="icon-card">
+              <span class="ic green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6M3 21h18"/></svg></span>
+              <strong>Escolas</strong>
+              <span>Consulta dos alunos matriculados, pontos de embarque e rotas que atendem a instituição.</span>
+            </div>
+            <div class="icon-card">
+              <span class="ic amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+              <strong>Motoristas</strong>
+              <span>Rota do dia, próxima parada, lista de embarques e GPS simulado durante a viagem.</span>
+            </div>
+            <div class="icon-card">
+              <span class="ic sky"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11h4M19 9v4"/></svg></span>
+              <strong>Alunos</strong>
+              <span>Número do ônibus, ponto de embarque, posição no trajeto e alternativas quando perde o ônibus.</span>
+            </div>
+            <div class="icon-card">
+              <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+              <strong>Responsáveis</strong>
+              <span>Acompanhamento do horário e do ponto do estudante, com previsão de chegada do ônibus.</span>
+            </div>
+            <div class="icon-card" style="background: #0b2244; border-color: #0b2244">
+              <span class="ic" style="background: rgba(255,255,255,0.12); color: #7dd3fc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/></svg></span>
+              <strong style="color: #fff">Equipe escolar</strong>
+              <span style="color: rgba(226,238,255,0.78)">Uso administrativo com controle de acesso por perfil na versão de produção.</span>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>05 · Público-alvo</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. FUNCIONAMENTO ==================== -->
+      <section
+        class="slide"
+        data-title="6. Funcionamento do site"
+        data-notes="Demonstrar o caminho do usuário: abre o site, escolhe o aluno, o bairro, o ônibus e o ponto. Explicar os quatro menus principais e a busca rápida com Ctrl+K. Se possível, abrir o sistema ao vivo neste momento."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 06</strong> / 20</span>
+          </div>
+
+          <div class="cols cols-wide">
+            <div>
+              <p class="kicker">Navegação</p>
+              <h2>Do primeiro clique ao ponto de embarque em poucos passos.</h2>
+              <div class="flow" style="margin-top: 20px; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px">
+                <div class="flow-step"><b>01</b><strong>Escolha o aluno</strong><span>Perfil demonstrativo com matrícula fictícia.</span></div>
+                <div class="flow-step"><b>02</b><strong>Defina o bairro</strong><span>O sistema filtra os ônibus que passam na região.</span></div>
+                <div class="flow-step"><b>03</b><strong>Selecione o ônibus</strong><span>Linha, número do veículo e turno.</span></div>
+                <div class="flow-step"><b>04</b><strong>Confirme o ponto</strong><span>Parada, previsão e alternativas próximas.</span></div>
+              </div>
+              <ul class="bullets">
+                <li><strong>Acompanhar:</strong> área pública com o trajeto do ônibus escolhido.</li>
+                <li><strong>Linhas e horários:</strong> mapa, turnos e quadro de paradas.</li>
+                <li><strong>Área do motorista:</strong> viagem, paradas e embarques.</li>
+                <li><strong>Gestão:</strong> acesso administrativo com senha de exemplo.</li>
+              </ul>
+            </div>
+            <div class="stack">
+              <div class="browser-frame">
+                <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">onibusrota.local/#acompanhar</span></div>
+                <img src="./assets/tela-acompanhar.png" alt="Área do aluno com acompanhamento do ônibus e paradas" />
+              </div>
+              <p class="shot-caption">A tela reúne status, progresso, previsão, distância e linha do tempo das paradas.</p>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>06 · Funcionamento do site</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. PAINEL ADMINISTRATIVO ==================== -->
+      <section
+        class="slide"
+        data-title="7. Painel administrativo"
+        data-notes="Apresentar o acesso com admin@arcorota.demo e senha adm2026. Mostrar os KPIs, a situação dos veículos, a ocupação por rota e o histórico de atividades. Explicar que é um login local, apenas demonstrativo."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 07</strong> / 20</span>
+          </div>
+
+          <div class="cols cols-wide">
+            <div>
+              <p class="kicker">Gestão administrativa</p>
+              <h2>Um painel que transforma cadastros em indicadores.</h2>
+              <p class="lead">Após o acesso demonstrativo, o menu administrativo libera os módulos de gestão. O painel geral resume a operação em cinco indicadores.</p>
+              <ul class="checklist">
+                <li><strong>Indicadores:</strong> alunos, rotas, veículos, escolas e motoristas.</li>
+                <li><strong>Situação da frota:</strong> em operação, disponível ou em manutenção.</li>
+                <li><strong>Ocupação por rota:</strong> alunos vinculados versus capacidade do veículo.</li>
+                <li><strong>Histórico:</strong> registro das últimas ações realizadas.</li>
+                <li><strong>Atalhos:</strong> acesso direto aos módulos operacionais.</li>
+              </ul>
+              <div class="pill-row" style="margin-top: 16px">
+                <span class="pill amber">admin@arcorota.demo</span>
+                <span class="pill">senha: adm2026</span>
+              </div>
+            </div>
+            <div class="stack">
+              <div class="browser-frame">
+                <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">onibusrota.local/painel</span></div>
+                <img src="./assets/tela-painel.png" alt="Painel geral com KPIs, situação dos veículos e ocupação por rota" />
+              </div>
+              <p class="shot-caption">Indicadores calculados em tempo real a partir dos dados locais.</p>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>07 · Painel administrativo</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. ALUNOS ==================== -->
+      <section
+        class="slide"
+        data-title="8. Cadastro de alunos"
+        data-notes="Explicar que o cadastro é o elo entre escola, rota e ponto de embarque. Todos os dados são fictícios. Mostrar as validações: matrícula única, telefone com DDD e ponto obrigatório."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 08</strong> / 20</span>
+          </div>
+
+          <div class="cols">
+            <div>
+              <p class="kicker">Comunidade escolar</p>
+              <h2>Cada estudante ligado a uma escola, uma rota e um ponto.</h2>
+              <p class="lead">O cadastro organiza a informação necessária para o embarque: identificação, turma, endereço, responsável e vínculo com a linha.</p>
+              <ul class="bullets">
+                <li><strong>Dados fictícios:</strong> o ambiente não deve receber dados reais de menores.</li>
+                <li><strong>Matrícula única:</strong> evita duplicidade de registros.</li>
+                <li><strong>Ponto sugerido:</strong> a lista de paradas vem da rota selecionada.</li>
+                <li><strong>Ficha do aluno:</strong> consulta rápida com escola, rota e responsável.</li>
+                <li><strong>Filtros:</strong> busca por nome, matrícula, escola ou rota.</li>
+              </ul>
+            </div>
+            <div class="stack">
+              <div class="mock">
+                <div class="mock-head"><strong>Cadastrar aluno (fictício)</strong><span>Campos * obrigatórios</span></div>
+                <div class="mock-grid">
+                  <div class="mock-field"><span>Nome completo *</span><div class="mock-input is-focus">Ana Exemplo</div></div>
+                  <div class="mock-field"><span>Matrícula *</span><div class="mock-input">2026-ETE-001</div></div>
+                  <div class="mock-field"><span>Escola *</span><div class="mock-input">ETE Arcoverde</div></div>
+                  <div class="mock-field"><span>Série / turma *</span><div class="mock-input">2º ano EM</div></div>
+                  <div class="mock-field"><span>Bairro *</span><div class="mock-input">São Cristóvão</div></div>
+                  <div class="mock-field"><span>Telefone do responsável *</span><div class="mock-input">(87) 99200-0001</div></div>
+                  <div class="mock-field" style="grid-column: span 2"><span>Ponto de embarque *</span><div class="mock-input is-error">Informe o ponto de embarque</div></div>
+                </div>
+                <div class="mock-actions"><span class="mock-btn">Salvar aluno</span><span class="mock-btn ghost">Limpar</span></div>
+              </div>
+              <div class="mock-table">
+                <div class="mock-row head"><span>Aluno</span><span>Escola</span><span>Rota</span></div>
+                <div class="mock-row"><div><strong>Ana Exemplo</strong><div class="mono">2026-ETE-001</div></div><span>ETE Arcoverde</span><span class="dot-status">ARC-01</span></div>
+                <div class="mock-row"><div><strong>Beatriz Exemplo</strong><div class="mono">2026-CAR-011</div></div><span>EREM Carlos Rios</span><span class="dot-status">ARC-02</span></div>
+                <div class="mock-row"><div><strong>Rafael Exemplo</strong><div class="mono">2026-BVI-007</div></div><span>EE Boa Vista</span><span class="dot-status">ARC-03</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>08 · Cadastro de alunos</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 9. MOTORISTAS ==================== -->
+      <section
+        class="slide"
+        data-title="9. Cadastro de motoristas"
+        data-notes="Destacar a validação de CPF e CNH, o alerta de CNH vencida e o vínculo com veículo e rota. Comentar que o CPF de exemplo usado no preenchimento automático é fictício e válido apenas para teste."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 09</strong> / 20</span>
+          </div>
+
+          <div class="cols">
+            <div>
+              <p class="kicker">Gestão de condutores</p>
+              <h2>Documentação em dia e vínculo claro com veículo e rota.</h2>
+              <p class="lead">O módulo identifica o condutor, valida os documentos e mostra quem está apto a operar cada linha.</p>
+              <ul class="bullets">
+                <li><strong>CPF validado:</strong> máscara automática e conferência dos dígitos.</li>
+                <li><strong>CNH:</strong> número, categoria (D, E, AD, AE) e validade.</li>
+                <li><strong>Alerta visual:</strong> CNH vencida aparece em vermelho na tabela.</li>
+                <li><strong>Vínculo:</strong> seleção do veículo e da rota do motorista.</li>
+                <li><strong>Situação:</strong> ativo, férias, afastado ou inativo.</li>
+              </ul>
+              <div class="highlight" style="margin-top: 18px">
+                <p>Um condutor não pode ser escalado sem CNH válida e veículo compatível.</p>
+                <span>Regra de negócio representada no cadastro.</span>
+              </div>
+            </div>
+            <div class="stack">
+              <div class="mock-table">
+                <div class="mock-row head"><span>Motorista</span><span>CNH</span><span>Situação</span></div>
+                <div class="mock-row"><div><strong>Carlos H. Batista</strong><div class="mono">111.222.333-01</div></div><span class="mono">D · 15/09/2028</span><span class="dot-status">Ativo</span></div>
+                <div class="mock-row"><div><strong>Luciana Nascimento</strong><div class="mono">333.444.555-03</div></div><span class="mono">E · 10/04/2029</span><span class="dot-status">Ativo</span></div>
+                <div class="mock-row"><div><strong>Severino Alves Souza</strong><div class="mono">444.555.666-04</div></div><span class="mono">D · 30/08/2026</span><span class="dot-status bad">Afastado</span></div>
+              </div>
+              <div class="icon-cards">
+                <div class="icon-card"><span class="ic green"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>Validação</strong><span>CPF, telefone e CNH conferidos no envio.</span></div>
+                <div class="icon-card"><span class="ic amber"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><strong>Alerta de CNH</strong><span>Vencimento destacado na listagem.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>09 · Cadastro de motoristas</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 10. ESCOLAS ==================== -->
+      <section
+        class="slide"
+        data-title="10. Cadastro de escolas"
+        data-notes="Mostrar que a escola é o destino da rota e o elo com os alunos. Explicar o uso das coordenadas geográficas para posicionar a escola no mapa e o botão de sugestão de coordenadas de Arcoverde."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 10</strong> / 20</span>
+          </div>
+
+          <div class="cols">
+            <div>
+              <p class="kicker">Rede de ensino</p>
+              <h2>A escola é o destino — e também o ponto de referência no mapa.</h2>
+              <p class="lead">O cadastro registra a instituição atendida, seus responsáveis e a localização exata, usada para desenhar as rotas e calcular proximidade.</p>
+              <ul class="bullets">
+                <li><strong>Identificação:</strong> nome, endereço, bairro, telefone e responsável.</li>
+                <li><strong>Coordenadas:</strong> latitude e longitude para o marcador no mapa.</li>
+                <li><strong>Sugestão rápida:</strong> botão preenche coordenadas de Arcoverde.</li>
+                <li><strong>Vínculo:</strong> quantidade de alunos e rotas que atendem a escola.</li>
+                <li><strong>Atalho:</strong> “ver no mapa” centraliza a instituição.</li>
+              </ul>
+            </div>
+            <div class="stack">
+              <div class="map-mock" aria-label="Representação do mapa de Arcoverde com escolas e rotas">
+                <svg viewBox="0 0 560 300" preserveAspectRatio="none" aria-hidden="true">
+                  <rect width="560" height="300" fill="#eef4ec" />
+                  <path d="M0 70 L560 40" stroke="#d9e4d6" stroke-width="18" />
+                  <path d="M0 210 L560 240" stroke="#d9e4d6" stroke-width="14" />
+                  <path d="M120 0 L90 300" stroke="#dde7db" stroke-width="12" />
+                  <path d="M330 0 L360 300" stroke="#dde7db" stroke-width="12" />
+                  <path d="M0 140 L560 120" stroke="#f6e7c4" stroke-width="8" />
+                  <path d="M-20 250 Q140 200 260 230 T580 190" stroke="#9ec6e8" stroke-width="5" fill="none" />
+                  <path d="M150 60 L250 120 L330 105 L420 175 L470 230" stroke="#1d4ed8" stroke-width="4" fill="none" stroke-linecap="round" />
+                  <path d="M110 240 L210 200 L300 205 L380 160 L455 120" stroke="#d97706" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="8 6" />
+                  <path d="M70 150 L160 170 L240 140 L320 165 L400 135" stroke="#0f766e" stroke-width="4" fill="none" stroke-linecap="round" />
+                  <circle cx="150" cy="60" r="6" fill="#0f766e" stroke="#fff" stroke-width="2" />
+                  <circle cx="250" cy="120" r="6" fill="#0f766e" stroke="#fff" stroke-width="2" />
+                  <circle cx="330" cy="105" r="6" fill="#0f766e" stroke="#fff" stroke-width="2" />
+                  <circle cx="420" cy="175" r="6" fill="#0f766e" stroke="#fff" stroke-width="2" />
+                  <circle cx="470" cy="230" r="7" fill="#1d4ed8" stroke="#fff" stroke-width="3" />
+                  <circle cx="110" cy="240" r="7" fill="#1d4ed8" stroke="#fff" stroke-width="3" />
+                  <circle cx="300" cy="205" r="7" fill="#1d4ed8" stroke="#fff" stroke-width="3" />
+                  <rect x="358" y="150" width="46" height="22" rx="5" fill="#f5b92b" stroke="#0f172a" stroke-width="2" />
+                  <text x="381" y="165" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">Nº 02</text>
+                </svg>
+                <span class="map-label school" style="top: 18px; right: 26px">ETE Arcoverde</span>
+                <span class="map-label" style="bottom: 22px; left: 18px">EREM Carlos Rios</span>
+                <span class="map-label bus" style="top: 118px; right: 96px">BUS-02</span>
+              </div>
+              <div class="stat-row">
+                <div class="stat"><strong>4</strong><span>escolas demonstrativas</span></div>
+                <div class="stat"><strong>4</strong><span>rotas ligadas às escolas</span></div>
+                <div class="stat"><strong>8</strong><span>alunos fictícios vinculados</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>10 · Cadastro de escolas</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 11. VEÍCULOS ==================== -->
+      <section
+        class="slide"
+        data-title="11. Cadastro de veículos"
+        data-notes="Mostrar que a frota tem um módulo próprio. Destacar placa, capacidade, ano, vistoria e situação. Explicar o alerta de vistoria vencida e o vínculo com motorista e rota."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 11</strong> / 20</span>
+          </div>
+
+          <div class="cols cols-wide">
+            <div>
+              <p class="kicker">Frota escolar</p>
+              <h2>Identificação, capacidade e vistoria de cada ônibus.</h2>
+              <p class="lead">O módulo de veículos organiza a frota e alimenta os demais cadastros: a capacidade define a ocupação da rota e a situação do veículo aparece no painel.</p>
+              <ul class="checklist">
+                <li><strong>Código e placa:</strong> unicidade validada no cadastro.</li>
+                <li><strong>Modelo e ano:</strong> caracterização do veículo.</li>
+                <li><strong>Capacidade:</strong> base para o cálculo de ocupação.</li>
+                <li><strong>Vistoria:</strong> data de validade com alerta de vencimento.</li>
+                <li><strong>Situação:</strong> em operação, disponível, manutenção ou inativo.</li>
+                <li><strong>Vínculo:</strong> motorista responsável e rota associada.</li>
+              </ul>
+              <div class="pill-row" style="margin-top: 16px">
+                <span class="pill green">Em operação</span>
+                <span class="pill blue">Disponível</span>
+                <span class="pill amber">Manutenção</span>
+                <span class="pill red">Vistoria vencida</span>
+              </div>
+            </div>
+            <div class="stack">
+              <div class="browser-frame">
+                <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">onibusrota.local/veiculos</span></div>
+                <img src="./assets/tela-veiculos.png" alt="Cadastro de veículos com frota, vistoria e situação" />
+              </div>
+              <p class="shot-caption">A listagem mostra vistoria, motorista, rota e situação de cada veículo.</p>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>11 · Cadastro de veículos</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 12. MAPA ==================== -->
+      <section
+        class="slide"
+        data-title="12. Mapa de Arcoverde – PE"
+        data-notes="Apresentar o mapa como coração visual do projeto. Explicar camadas, filtro de rota, velocidade da simulação e a alternativa via Google Maps. Reforçar que as posições são ilustrativas."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 12</strong> / 20</span>
+          </div>
+
+          <div class="cols cols-wide">
+            <div>
+              <p class="kicker">Geolocalização</p>
+              <h2>Arcoverde no centro: escolas, paradas e ônibus no mesmo mapa.</h2>
+              <p class="lead">
+                O mapa usa as coordenadas reais do município (aproximadamente -8,4192 / -37,0539) e desenha as rotas demonstrativas sobre a malha urbana.
+              </p>
+              <ul class="bullets">
+                <li><strong>Camadas:</strong> ônibus, escolas e pontos de embarque podem ser ligados ou desligados.</li>
+                <li><strong>Filtro por rota:</strong> destaca uma linha e esconde as demais.</li>
+                <li><strong>Simulação:</strong> velocidade ajustável entre bem lento e rápido.</li>
+                <li><strong>Legenda e frota:</strong> clique em um ônibus para centralizar a visão.</li>
+                <li><strong>Plano B:</strong> alternativa em Google Maps caso o OpenStreetMap falhe.</li>
+              </ul>
+              <p class="shot-caption" style="text-align: left; margin-top: 14px">As posições são calculadas localmente e não representam dados oficiais da prefeitura.</p>
+            </div>
+            <div class="stack">
+              <div class="browser-frame">
+                <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">onibusrota.local/linhas</span></div>
+                <img src="./assets/tela-mapa.png" alt="Mapa de Arcoverde com rotas, ônibus, escolas e paradas" />
+              </div>
+              <p class="shot-caption">OpenStreetMap com marcadores personalizados e painel da frota simulada.</p>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>12 · Mapa de Arcoverde-PE</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 13. ROTAS ==================== -->
+      <section
+        class="slide"
+        data-title="13. Rotas escolares"
+        data-notes="Explicar o construtor de paradas: ordem de passagem, coordenadas e bairro. Destacar o vínculo com motorista e veículo e o cálculo de alunos por rota. Mostrar a cor da linha no mapa."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 13</strong> / 20</span>
+          </div>
+
+          <div class="cols">
+            <div>
+              <p class="kicker">Itinerários</p>
+              <h2>O trajeto nasce da ordem das paradas.</h2>
+              <p class="lead">Cada rota tem código, turno, origem, destino, cor e uma sequência de pontos. A ordem define o desenho no mapa e o cálculo de progresso do ônibus.</p>
+              <ul class="bullets">
+                <li><strong>Paradas ordenadas:</strong> adicionar, subir, descer ou remover pontos.</li>
+                <li><strong>Coordenadas:</strong> sugestão automática de pontos de Arcoverde.</li>
+                <li><strong>Vínculo:</strong> motorista e veículo responsáveis pela linha.</li>
+                <li><strong>Indicadores:</strong> paradas, alunos e ocupação por rota.</li>
+                <li><strong>Atalhos:</strong> ver a rota no mapa ou listar seus alunos.</li>
+              </ul>
+            </div>
+            <div class="stack">
+              <div class="mock">
+                <div class="mock-head"><strong>Rota ARC-01 · São Cristóvão → ETE</strong><span>4 paradas</span></div>
+                <div class="mock-row" style="grid-template-columns: 26px 1fr 0.8fr"><span class="mono">01</span><div><strong>Praça de São Cristóvão</strong><div class="mono">São Cristóvão</div></div><span class="dot-status">origem</span></div>
+                <div class="mock-row" style="grid-template-columns: 26px 1fr 0.8fr"><span class="mono">02</span><div><strong>Av. Cel. Antônio Japiassu</strong><div class="mono">Centro</div></div><span class="dot-status warn">parada</span></div>
+                <div class="mock-row" style="grid-template-columns: 26px 1fr 0.8fr"><span class="mono">03</span><div><strong>Terminal Rodoviário</strong><div class="mono">São Miguel</div></div><span class="dot-status warn">parada</span></div>
+                <div class="mock-row" style="grid-template-columns: 26px 1fr 0.8fr; border-bottom: 0"><span class="mono">04</span><div><strong>ETE Arcoverde</strong><div class="mono">São Cristóvão</div></div><span class="dot-status">destino</span></div>
+              </div>
+              <div class="browser-frame">
+                <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">onibusrota.local/rotas</span></div>
+                <img src="./assets/tela-rotas.png" alt="Tabela de rotas cadastradas com turno, trajeto e situação" />
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>13 · Rotas escolares</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 14. TECNOLOGIAS ==================== -->
+      <section
+        class="slide"
+        data-title="14. Tecnologias utilizadas"
+        data-notes="Reforçar que o projeto usa HTML, CSS e JavaScript puro, sem frameworks, o que facilita a explicação acadêmica e a execução em qualquer navegador. Explicar a função de cada tecnologia."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 14</strong> / 20</span>
+          </div>
+
+          <div>
+            <p class="kicker">Base técnica</p>
+            <h2>Tecnologias web padrão, sem frameworks.</h2>
+            <p class="lead">A escolha privilegia portabilidade, leveza e domínio dos fundamentos do desenvolvimento web.</p>
+          </div>
+
+          <div class="icon-cards three" style="margin-top: 24px">
+            <div class="icon-card"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span><strong>HTML5</strong><span>Estrutura semântica, acessibilidade e formulários validáveis.</span></div>
+            <div class="icon-card"><span class="ic amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M4 8l8-5 8 5M4 16l8 5 8-5"/></svg></span><strong>CSS3</strong><span>Grid, Flexbox, variáveis, responsividade e estilos de impressão.</span></div>
+            <div class="icon-card"><span class="ic green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m8 9 3 3-3 3M13 15h3"/></svg></span><strong>JavaScript puro</strong><span>Navegação, CRUD, validações, simulação e persistência.</span></div>
+            <div class="icon-card"><span class="ic sky"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3Z"/><path d="M9 7v13M15 4v13"/></svg></span><strong>Leaflet + OpenStreetMap</strong><span>Mapa interativo, marcadores personalizados e traçado de rotas.</span></div>
+            <div class="icon-card"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><strong>LocalStorage</strong><span>Persistência demonstrativa no navegador, sem servidor.</span></div>
+            <div class="icon-card"><span class="ic amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg></span><strong>Google Maps (embed)</strong><span>Alternativa de visualização quando o OSM falha.</span></div>
+          </div>
+
+          <div class="flow" style="margin-top: 26px">
+            <div class="flow-step"><b>1</b><strong>Interface</strong><span>HTML + CSS entregam as telas responsivas.</span></div>
+            <div class="flow-step"><b>2</b><strong>Lógica</strong><span>JavaScript valida, calcula e navega entre módulos.</span></div>
+            <div class="flow-step"><b>3</b><strong>Dados</strong><span>LocalStorage guarda o estado no navegador.</span></div>
+            <div class="flow-step"><b>4</b><strong>Mapa</strong><span>Leaflet desenha rotas, paradas e ônibus.</span></div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>14 · Tecnologias utilizadas</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 15. DESIGN ==================== -->
+      <section
+        class="slide"
+        data-title="15. Design e responsividade"
+        data-notes="Explicar a identidade visual: azul-marinho para confiança institucional, âmbar para remeter ao ônibus escolar, ciano como acento. Comentar tipografia, hierarquia, contraste e adaptação para celular."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 15</strong> / 20</span>
+          </div>
+
+          <div class="cols">
+            <div>
+              <p class="kicker">Identidade visual</p>
+              <h2>Uma linguagem clara, institucional e acolhedora.</h2>
+              <p class="lead">O design combina a seriedade do serviço público com a familiaridade do ônibus escolar. A hierarquia tipográfica e o contraste garantem leitura confortável.</p>
+              <ul class="bullets">
+                <li><strong>Azul-marinho:</strong> confiança, gestão e contexto institucional.</li>
+                <li><strong>Âmbar escolar:</strong> remete ao veículo e às sinalizações de trânsito.</li>
+                <li><strong>Tipografia:</strong> Plus Jakarta Sans nos títulos, Public Sans no texto e JetBrains Mono nos dados.</li>
+                <li><strong>Responsividade:</strong> grades que colapsam, tabelas com rolagem e menu em gaveta.</li>
+                <li><strong>Acessibilidade:</strong> foco visível, rótulos, textos alternativos e contraste.</li>
+              </ul>
+            </div>
+            <div class="stack">
+              <div class="palette">
+                <div class="swatch"><div style="background: #0b2244"></div><p><strong>Azul-marinho</strong>#0B2244</p></div>
+                <div class="swatch"><div style="background: #1d4ed8"></div><p><strong>Ação</strong>#1D4ED8</p></div>
+                <div class="swatch"><div style="background: #f5b92b"></div><p><strong>Âmbar</strong>#F5B92B</p></div>
+                <div class="swatch"><div style="background: #4fd1f9"></div><p><strong>Ciano</strong>#4FD1F9</p></div>
+              </div>
+              <div style="display: flex; gap: 18px; align-items: flex-start">
+                <div class="phone-frame">
+                  <img src="./assets/tela-mobile.png" alt="Versão mobile do sistema com menu e hero adaptados" />
+                </div>
+                <div class="stack" style="flex: 1">
+                  <div class="highlight">
+                    <p>O mesmo conteúdo, reorganizado para a tela pequena.</p>
+                    <span>Menu em gaveta · cards empilhados · botões de toque</span>
+                  </div>
+                  <div class="icon-cards" style="grid-template-columns: 1fr">
+                    <div class="icon-card"><strong>Desktop</strong><span>Grade de até quatro colunas e mapa amplo.</span></div>
+                    <div class="icon-card"><strong>Tablet</strong><span>Duas colunas e painéis laterais reorganizados.</span></div>
+                    <div class="icon-card"><strong>Celular</strong><span>Coluna única, controles compactos e leitura fluida.</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>15 · Design e responsividade</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 16. SEGURANÇA ==================== -->
+      <section
+        class="slide"
+        data-title="16. Segurança e proteção de dados"
+        data-notes="Deixar claro o que o protótipo já faz (validações, perfis de acesso na demonstração, exportação controlada) e o que é recomendação para a versão de produção: senhas com hash, HTTPS, auditoria e consentimento conforme a LGPD."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 16</strong> / 20</span>
+          </div>
+
+          <div class="cols">
+            <div>
+              <p class="kicker">Privacidade</p>
+              <h2>Dados de crianças exigem cuidado redobrado.</h2>
+              <p class="lead">O sistema trata informações pessoais de estudantes, como nome, responsáveis e endereço de embarque. Por isso, segurança e minimização de dados estão no centro do projeto.</p>
+              <ul class="checklist">
+                <li><strong>Perfis de acesso:</strong> gestão, motorista e aluno veem apenas o que precisam.</li>
+                <li><strong>Senhas protegidas:</strong> na versão de produção, com hash (bcrypt ou Argon2), nunca texto puro.</li>
+                <li><strong>HTTPS:</strong> criptografia em trânsito para todas as páginas.</li>
+                <li><strong>Validação de entrada:</strong> CPF, datas, capacidade e coordenadas conferidos no cliente.</li>
+                <li><strong>Trilha de auditoria:</strong> registro de quem cadastrou, alterou ou exportou.</li>
+                <li><strong>Consentimento:</strong> autorização dos responsáveis e finalidade declarada (LGPD).</li>
+              </ul>
+            </div>
+            <div class="stack">
+              <div class="highlight">
+                <p>No protótipo, todos os dados são fictícios e ficam somente no navegador do dispositivo.</p>
+                <span>Nada é enviado para servidores externos</span>
+              </div>
+              <div class="icon-cards" style="grid-template-columns: 1fr 1fr">
+                <div class="icon-card"><span class="ic green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><strong>Acesso por perfil</strong><span>Gestão, motorista e aluno.</span></div>
+                <div class="icon-card"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>Minimização</strong><span>Só o necessário para a rota.</span></div>
+                <div class="icon-card"><span class="ic amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><strong>Auditoria</strong><span>Histórico de alterações.</span></div>
+                <div class="icon-card"><span class="ic sky"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></span><strong>Retenção</strong><span>Dados antigos revisados e removidos.</span></div>
+              </div>
+              <p class="shot-caption" style="text-align: left">O login administrativo da demonstração é local: <span class="mono">admin@arcorota.demo / adm2026</span>.</p>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>16 · Segurança e proteção de dados</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 17. BENEFÍCIOS ==================== -->
+      <section
+        class="slide"
+        data-title="17. Benefícios do projeto"
+        data-notes="Conectar cada benefício a um público: gestão ganha visão consolidada, escola reduz telefone e papel, motorista ganha roteiro claro, responsável ganha previsibilidade. Citar os números do protótipo."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 17</strong> / 20</span>
+          </div>
+
+          <div>
+            <p class="kicker">Resultados esperados</p>
+            <h2>Menos papel, mais previsibilidade.</h2>
+            <p class="lead">O ganho aparece em três frentes: organização dos cadastros, transparência para as famílias e apoio à decisão da gestão.</p>
+          </div>
+
+          <div class="icon-cards three" style="margin-top: 22px">
+            <div class="icon-card"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span><strong>Cadastro único</strong><span>Alunos, escolas, motoristas e veículos em um só lugar.</span></div>
+            <div class="icon-card"><span class="ic amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><strong>Pontualidade</strong><span>Horários e progresso visíveis durante o trajeto.</span></div>
+            <div class="icon-card"><span class="ic green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><strong>Trajeto claro</strong><span>Mapa com paradas, escolas e ônibus em movimento.</span></div>
+            <div class="icon-card"><span class="ic sky"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><strong>Gestão por indicadores</strong><span>Relatórios de alunos por rota, ocupação e vistorias.</span></div>
+            <div class="icon-card"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></span><strong>Famílias informadas</strong><span>O responsável acompanha a chegada sem ligar para a escola.</span></div>
+            <div class="icon-card"><span class="ic amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><strong>Decisão baseada em dados</strong><span>Subsidia ajustes de rota e dimensionamento da frota.</span></div>
+          </div>
+
+          <div class="stat-row" style="margin-top: 22px">
+            <div class="stat"><strong>1</strong><span>ponto único de consulta</span></div>
+            <div class="stat"><strong>4</strong><span>rotas demonstrativas</span></div>
+            <div class="stat"><strong>5</strong><span>veículos na frota</span></div>
+            <div class="stat"><strong>24h</strong><span>disponível no navegador</span></div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>17 · Benefícios do projeto</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 18. LIMITAÇÕES ==================== -->
+      <section
+        class="slide"
+        data-title="18. Limitações atuais"
+        data-notes="Ser transparente: é um protótipo acadêmico, sem backend. Explicar que LocalStorage é por navegador, o GPS é simulado, o login é local e o mapa depende de internet. Isso abre espaço para a próxima seção."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 18</strong> / 20</span>
+          </div>
+
+          <div class="cols">
+            <div>
+              <p class="kicker">Honestidade técnica</p>
+              <h2>Um protótipo tem limites — e eles estão declarados.</h2>
+              <p class="lead">O projeto foi pensado para demonstração e defesa acadêmica. Por isso, decisões de infraestrutura foram simplificadas sem comprometer a experiência apresentada.</p>
+              <ul class="checklist is-risk">
+                <li><strong>Sem servidor:</strong> os dados vivem no LocalStorage e não são compartilhados entre dispositivos.</li>
+                <li><strong>GPS simulado:</strong> o deslocamento do ônibus é calculado no navegador.</li>
+                <li><strong>Login demonstrativo:</strong> existe apenas para apresentar a área de gestão.</li>
+                <li><strong>Mapa depende de internet:</strong> o OpenStreetMap é carregado por CDN.</li>
+                <li><strong>Base inicial fixa:</strong> o seed é recriado ao limpar os dados.</li>
+              </ul>
+            </div>
+            <div class="stack">
+              <div class="highlight">
+                <p>Nenhuma limitação impede a demonstração do fluxo completo.</p>
+                <span>Cadastro → rota → mapa → acompanhamento → relatório</span>
+              </div>
+              <div class="mock">
+                <div class="mock-head"><strong>O que falta para produção</strong><span>escopo futuro</span></div>
+                <div class="mock-row" style="grid-template-columns: 1fr 0.9fr"><div><strong>Back-end e banco de dados</strong></div><span class="dot-status bad">a implementar</span></div>
+                <div class="mock-row" style="grid-template-columns: 1fr 0.9fr"><div><strong>Autenticação real com senha</strong></div><span class="dot-status bad">a implementar</span></div>
+                <div class="mock-row" style="grid-template-columns: 1fr 0.9fr"><div><strong>GPS do motorista</strong></div><span class="dot-status bad">a implementar</span></div>
+                <div class="mock-row" style="grid-template-columns: 1fr 0.9fr; border-bottom: 0"><div><strong>App para responsáveis</strong></div><span class="dot-status bad">a implementar</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>18 · Limitações atuais</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 19. MELHORIAS FUTURAS ==================== -->
+      <section
+        class="slide"
+        data-title="19. Melhorias futuras"
+        data-notes="Percorrer o roadmap em ordem: notificações e GPS em tempo real primeiro, depois app, backend e módulos complementares. Enfatizar que a arquitetura atual já foi organizada para receber essas evoluções."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 19</strong> / 20</span>
+          </div>
+
+          <div class="cols">
+            <div>
+              <p class="kicker">Próximos passos</p>
+              <h2>O que transforma o protótipo em serviço real.</h2>
+              <p class="lead">A evolução natural é conectar o sistema a dados reais e entregar informação em tempo real para quem espera o ônibus na calçada.</p>
+              <div class="highlight" style="margin-top: 16px">
+                <p>Três melhorias são prioritárias: GPS em tempo real, notificações e aplicativo para responsáveis.</p>
+                <span>As demais ampliam a gestão e a integração com a rede municipal</span>
+              </div>
+            </div>
+            <div class="roadmap">
+              <div class="roadmap-item">
+                <span class="eta">Curto prazo</span>
+                <strong>GPS em tempo real</strong>
+                <span>Receber a posição do motorista via celular e atualizar o mapa automaticamente.</span>
+              </div>
+              <div class="roadmap-item">
+                <span class="eta">Curto prazo</span>
+                <strong>Notificações</strong>
+                <span>Avisos de saída, proximidade da parada e atrasos por push ou WhatsApp.</span>
+              </div>
+              <div class="roadmap-item">
+                <span class="eta">Médio prazo</span>
+                <strong>Aplicativo para responsáveis</strong>
+                <span>Versão instalável com acompanhamento, histórico e confirmação de embarque.</span>
+              </div>
+              <div class="roadmap-item">
+                <span class="eta">Médio prazo</span>
+                <strong>Back-end e banco de dados</strong>
+                <span>API com autenticação real, permissões por perfil e trilha de auditoria.</span>
+              </div>
+              <div class="roadmap-item">
+                <span class="eta">Longo prazo</span>
+                <strong>Integração com a prefeitura</strong>
+                <span>Vínculo com secretarias de Educação e Transporte e dados oficiais de frota.</span>
+              </div>
+              <div class="roadmap-item">
+                <span class="eta">Longo prazo</span>
+                <strong>Indicadores e acessibilidade</strong>
+                <span>Painéis analíticos, alertas de ocupação e recursos de acessibilidade digital.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>19 · Melhorias futuras</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 20. CONCLUSÃO ==================== -->
+      <section
+        class="slide slide-dark"
+        data-title="20. Conclusão"
+        data-notes="Fechar retomando o problema inicial e como o projeto responde a ele. Agradecer à banca e à equipe, citar os créditos e abrir para perguntas."
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="deck-brand">
+              <span class="brand-bus" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 64 52" fill="none"><rect x="6" y="8" width="52" height="32" rx="8" fill="#FFC833"/><path d="M6 28H58V35C58 37.76 55.76 40 53 40H11C8.24 40 6 37.76 6 35V28Z" fill="#F97316"/><rect x="10" y="13" width="8" height="12" rx="2.5" fill="#1E293B"/><rect x="21" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><rect x="34" y="13" width="10" height="12" rx="2" fill="#60A5FA"/><circle cx="18" cy="42" r="5" fill="#1E293B"/><circle cx="46" cy="42" r="5" fill="#1E293B"/></svg></span>
+              <span>ÔnibusRota<small>ESCOLAR</small></span>
+            </div>
+            <span class="topic-tag"><strong>Tópico 20</strong> / 20</span>
+          </div>
+
+          <div class="closing-grid">
+            <div>
+              <p class="kicker">Encerramento</p>
+              <h2>Informação certa, na hora certa, para quem espera o ônibus.</h2>
+              <p class="lead">
+                O ÔnibusRota Escolar mostra que é possível organizar o transporte escolar com tecnologia acessível: um navegador, um mapa e dados bem estruturados já entregam mais clareza para a escola, mais segurança para a família e mais tranquilidade para o motorista.
+              </p>
+              <ul class="bullets">
+                <li>Centraliza cadastros que hoje vivem em planilhas e papéis.</li>
+                <li>Dá visibilidade ao trajeto e ao horário de chegada.</li>
+                <li>Cria uma base sólida para GPS, notificações e app.</li>
+              </ul>
+            </div>
+            <div class="stack">
+              <div class="credits">
+                <div class="credit"><span>Instituição</span><strong>ETE Arcoverde — PE</strong></div>
+                <div class="credit"><span>Orientação</span><strong>Prof. Wellygton Carvalho</strong></div>
+                <div class="credit"><span>Equipe</span><strong>Daniel · Gabriela · Matheus · Nicolas · Paulo Kayko</strong></div>
+                <div class="credit"><span>Turma</span><strong>Informática · ETE Arcoverde</strong></div>
+              </div>
+              <div class="thanks">Obrigado!<br /><em>Perguntas?</em></div>
+            </div>
+          </div>
+
+          <div class="slide-foot"><span>ÔnibusRota Escolar · ETE Arcoverde-PE</span><span>20 · Conclusão</span></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="controls" role="toolbar" aria-label="Controles da apresentação">
+      <button class="ctrl-btn" id="prev-btn" type="button" aria-label="Slide anterior">‹</button>
+      <span class="ctrl-count" id="slide-counter"><strong>1</strong> / 21</span>
+      <button class="ctrl-btn primary" id="next-btn" type="button">Próximo ›</button>
+      <span class="ctrl-sep" aria-hidden="true"></span>
+      <button class="ctrl-btn" id="overview-btn" type="button" aria-label="Visão geral dos slides" title="Visão geral (O)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </button>
+      <button class="ctrl-btn" id="notes-btn" type="button" aria-label="Notas do apresentador" title="Notas (G)">Notas</button>
+      <button class="ctrl-btn" id="print-btn" type="button" aria-label="Imprimir apresentação" title="Imprimir (P)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 17h12v4H6z"/></svg>
+      </button>
+      <button class="ctrl-btn" id="fullscreen-btn" type="button" aria-label="Tela cheia" title="Tela cheia (F)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+      </button>
+    </div>
+
+    <div class="key-hint">← → navegar · O visão geral · G notas · P imprimir · F tela cheia</div>
+
+    <div class="overview" id="overview" hidden>
+      <div class="overview-inner">
+        <div class="overview-head">
+          <div>
+            <h2>Visão geral da apresentação</h2>
+            <p>Clique em um tópico para ir direto ao slide.</p>
+          </div>
+          <button class="overview-close" id="overview-close" type="button">Fechar (Esc)</button>
+        </div>
+        <div class="overview-grid" id="overview-grid"></div>
+      </div>
+    </div>
+
+    <aside class="notes" id="notes" hidden aria-live="polite">
+      <strong>Notas do apresentador</strong>
+      <p id="notes-text"></p>
+    </aside>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+        var total = slides.length;
+        var current = 0;
+
+        var progressFill = document.getElementById("deck-progress-fill");
+        var counter = document.getElementById("slide-counter");
+        var prevBtn = document.getElementById("prev-btn");
+        var nextBtn = document.getElementById("next-btn");
+        var overviewBtn = document.getElementById("overview-btn");
+        var overview = document.getElementById("overview");
+        var overviewGrid = document.getElementById("overview-grid");
+        var overviewClose = document.getElementById("overview-close");
+        var notesBtn = document.getElementById("notes-btn");
+        var notes = document.getElementById("notes");
+        var notesText = document.getElementById("notes-text");
+        var printBtn = document.getElementById("print-btn");
+        var fullscreenBtn = document.getElementById("fullscreen-btn");
+
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function pad(n) {
+          return n < 10 ? "0" + n : String(n);
+        }
+
+        function titleOf(slide, i) {
+          return slide.getAttribute("data-title") || "Slide " + (i + 1);
+        }
+
+        function notesOf(slide) {
+          return slide.getAttribute("data-notes") || "Sem notas para este slide.";
+        }
+
+        function buildOverview() {
+          var frag = document.createDocumentFragment();
+          slides.forEach(function (slide, i) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "overview-item";
+            btn.setAttribute("data-index", i);
+
+            var b = document.createElement("b");
+            b.textContent = i === 0 ? "CAPA" : pad(i) + " / " + pad(total - 1);
+
+            var strong = document.createElement("strong");
+            strong.textContent = titleOf(slide, i);
+
+            btn.appendChild(b);
+            btn.appendChild(strong);
+            btn.addEventListener("click", function () {
+              goTo(i);
+              closeOverview();
+            });
+
+            frag.appendChild(btn);
+          });
+          overviewGrid.appendChild(frag);
+        }
+
+        function syncOverview() {
+          var items = overviewGrid.querySelectorAll(".overview-item");
+          for (var i = 0; i < items.length; i++) {
+            items[i].classList.toggle("is-current", Number(items[i].getAttribute("data-index")) === current);
+          }
+        }
+
+        function goTo(index, updateHash) {
+          var next = Math.max(0, Math.min(total - 1, index));
+          if (next === current && slides[current].classList.contains("is-active")) {
+            syncChrome();
+            return;
+          }
+
+          slides[current].classList.remove("is-active");
+          current = next;
+          slides[current].classList.add("is-active");
+          slides[current].scrollTop = 0;
+
+          syncChrome();
+
+          if (updateHash !== false) {
+            try {
+              history.replaceState(null, "", "#" + (current + 1));
+            } catch (err) {
+              /* ambiente sem history */
+            }
+          }
+        }
+
+        function syncChrome() {
+          var pct = total > 1 ? (current / (total - 1)) * 100 : 100;
+          if (progressFill) {
+            progressFill.style.width = pct.toFixed(2) + "%";
+          }
+          if (counter) {
+            counter.innerHTML = "<strong>" + (current + 1) + "</strong> / " + total;
+          }
+          if (prevBtn) {
+            prevBtn.disabled = current === 0;
+          }
+          if (nextBtn) {
+            nextBtn.textContent = current === total - 1 ? "Fim ✓" : "Próximo ›";
+          }
+          if (notesText) {
+            notesText.textContent = notesOf(slides[current]);
+          }
+          syncOverview();
+        }
+
+        function next() {
+          if (current < total - 1) {
+            goTo(current + 1);
+          }
+        }
+
+        function prev() {
+          if (current > 0) {
+            goTo(current - 1);
+          }
+        }
+
+        function openOverview() {
+          overview.hidden = false;
+          syncOverview();
+          var items = overviewGrid.querySelectorAll(".overview-item");
+          if (items[current]) {
+            items[current].scrollIntoView({ block: "nearest" });
+          }
+        }
+
+        function closeOverview() {
+          overview.hidden = true;
+        }
+
+        function toggleOverview() {
+          if (overview.hidden) {
+            openOverview();
+          } else {
+            closeOverview();
+          }
+        }
+
+        function toggleNotes() {
+          notes.hidden = !notes.hidden;
+          notesBtn.classList.toggle("primary", !notes.hidden);
+        }
+
+        function toggleFullscreen() {
+          if (!document.fullscreenElement) {
+            var root = document.documentElement;
+            if (root.requestFullscreen) {
+              root.requestFullscreen().catch(function () {});
+            }
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        }
+
+        function indexFromHash() {
+          var raw = window.location.hash.replace("#", "");
+          var n = parseInt(raw, 10);
+          if (!isNaN(n) && n >= 1 && n <= total) {
+            return n - 1;
+          }
+          return 0;
+        }
+
+        if (prevBtn) prevBtn.addEventListener("click", prev);
+        if (nextBtn) nextBtn.addEventListener("click", next);
+        if (overviewBtn) overviewBtn.addEventListener("click", toggleOverview);
+        if (overviewClose) overviewClose.addEventListener("click", closeOverview);
+        if (notesBtn) notesBtn.addEventListener("click", toggleNotes);
+        if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+        if (fullscreenBtn) fullscreenBtn.addEventListener("click", toggleFullscreen);
+        if (overview) {
+          overview.addEventListener("click", function (event) {
+            if (event.target === overview) {
+              closeOverview();
+            }
+          });
+        }
+
+        document.addEventListener("keydown", function (event) {
+          if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+          var tag = (event.target && event.target.tagName) || "";
+          if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+
+          switch (event.key) {
+            case "ArrowRight":
+            case "PageDown":
+            case " ":
+              event.preventDefault();
+              if (!overview.hidden) {
+                closeOverview();
+              }
+              next();
+              break;
+            case "ArrowLeft":
+            case "PageUp":
+              event.preventDefault();
+              if (!overview.hidden) {
+                closeOverview();
+              }
+              prev();
+              break;
+            case "Home":
+              event.preventDefault();
+              goTo(0);
+              break;
+            case "End":
+              event.preventDefault();
+              goTo(total - 1);
+              break;
+            case "o":
+            case "O":
+              event.preventDefault();
+              toggleOverview();
+              break;
+            case "g":
+            case "G":
+              event.preventDefault();
+              toggleNotes();
+              break;
+            case "p":
+            case "P":
+              event.preventDefault();
+              window.print();
+              break;
+            case "f":
+            case "F":
+              event.preventDefault();
+              toggleFullscreen();
+              break;
+            case "Escape":
+              closeOverview();
+              break;
+            default:
+              break;
+          }
+        });
+
+        /* Navegação por toque (celular/tablet) */
+        var touchStartX = 0;
+        var touchStartY = 0;
+
+        document.addEventListener(
+          "touchstart",
+          function (event) {
+            if (!event.touches.length) return;
+            touchStartX = event.touches[0].clientX;
+            touchStartY = event.touches[0].clientY;
+          },
+          { passive: true }
+        );
+
+        document.addEventListener(
+          "touchend",
+          function (event) {
+            if (!event.changedTouches.length) return;
+            var dx = event.changedTouches[0].clientX - touchStartX;
+            var dy = event.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+              if (dx < 0) {
+                next();
+              } else {
+                prev();
+              }
+            }
+          },
+          { passive: true }
+        );
+
+        window.addEventListener("hashchange", function () {
+          goTo(indexFromHash(), false);
+        });
+
+        buildOverview();
+        goTo(indexFromHash(), false);
+        if (reduced) {
+          document.documentElement.classList.add("reduce-motion");
+        }
+      })();
+    </script>
+  </body>
+</html>
